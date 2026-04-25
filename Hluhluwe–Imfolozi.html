@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hluhluwe–Imfolozi Park</title>
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Poppins', sans-serif; background:#111; color:#fff; }
+
+
+    .nav-header{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:999999;
+      display:flex;
+      justify-content:center;
+      padding:18px 0;
+      background:rgba(20,20,35,0.55);
+      backdrop-filter:blur(25px);
+      box-shadow:0 20px 45px rgba(0,0,0,0.8), inset 0 0 15px rgba(255,255,255,0.04);
+      transition:0.35s ease;
+    }
+
+    .nav-header.shrink {
+      padding:8px 0;
+      background:rgba(20,20,35,0.75);
+      backdrop-filter:blur(30px);
+    }
+
+    .nav-container{
+      width:min(1250px,94%);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 30px;
+      border-radius:40px;
+      background:rgba(255,255,255,0.07);
+      backdrop-filter:blur(25px);
+      border:1px solid rgba(255,255,255,0.15);
+      box-shadow:inset 0 2px 10px rgba(255,255,255,0.1), inset 0 -3px 8px rgba(0,0,0,0.45), 0 18px 35px rgba(0,0,0,0.6);
+      transition:0.35s ease;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      letter-spacing:1px;
+      color:#fff;
+      text-shadow:0 3px 10px rgba(0,0,0,0.8),0 0 15px rgba(150,255,200,0.45);
+      transition:0.3s;
+    }
+
+    
+    .nav-container ul{
+      list-style:none;
+      display:flex;
+      gap:25px;
+    }
+
+    .nav-container ul li a{
+      text-decoration:none;
+      padding:12px 28px;
+      font-size:15px;
+      font-weight:600;
+      color:#e4ffe7;
+      background:rgba(255,255,255,0.05);
+      border-radius:40px;
+      position:relative;
+      overflow:hidden;
+      transition:0.35s ease;
+      box-shadow:inset 0 0 10px rgba(255,255,255,0.1), inset 0 -4px 6px rgba(0,0,0,0.4);
+    }
+
+    .nav-container ul li a::after{
+      content:"";
+      position:absolute;
+      bottom:7px;
+      left:50%;
+      transform:translateX(-50%);
+      width:0%;
+      height:3px;
+      background:#9affb0;
+      transition:0.35s;
+      box-shadow:0 0 15px #9affb0;
+    }
+    .nav-container ul li a:hover::after{
+      width:85%;
+    }
+
+    
+    .nav-container ul li a:hover{
+      background:rgba(255,255,255,0.18);
+      color:#c0ffc5;
+      transform:translateY(-6px) scale(1.12);
+      box-shadow:0 18px 35px rgba(0,0,0,0.6),0 0 25px rgba(120,255,120,0.5),inset 0 0 15px rgba(255,255,255,0.15);
+    }
+
+    .nav-container ul li a.active{
+      background:#0f5132;
+      color:#fff;
+      transform:translateY(-6px) scale(1.12);
+      box-shadow:0 18px 35px rgba(0,0,0,0.6), 0 0 25px rgba(0,255,120,0.45), inset 0 0 18px rgba(255,255,255,0.18);
+    }
+    .nav-container ul li a.active::after{ width:70%; }
+
+   
+    header.page-header {
+      margin-top:150px;
+      text-align: center;
+      padding: 40px 20px;
+      background: #2e3b55;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+    }
+    header.page-header h1 {
+      font-family:'Montserrat', sans-serif;
+      font-size:48px;
+      margin-bottom:10px;
+    }
+    header.page-header p {
+      font-size:22px;
+      color:#ddd;
+    }
+
+    .container { max-width:1200px; margin:30px auto; padding:0 20px; }
+
+   
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:25px;
+      justify-items:center;
+      margin-bottom:40px;
+    }
+
+    .card {
+      background:#222;
+      border-radius:20px;
+      overflow:hidden;
+      width:280px;
+      height:200px;
+      transition:transform .4s, box-shadow .4s;
+      transform-style:preserve-3d;
+      cursor:pointer;
+    }
+
+    .card img {
+      width:100%;
+      height:150px;
+      object-fit:cover;
+      border-radius:20px 20px 0 0;
+      transition:transform .4s;
+    }
+
+    .card-caption {
+      padding:10px;
+      text-align:center;
+      font-size:16px;
+      font-weight:600;
+    }
+
+    .card:hover {
+      transform:rotateY(8deg) rotateX(4deg) scale(1.05);
+      box-shadow:0 20px 40px rgba(0,0,0,0.7);
+    }
+    .card:hover img {
+      transform:scale(1.1);
+    }
+
+   
+    .map {
+      width:100%;
+      height:500px;
+      border-radius:20px;
+      overflow:hidden;
+      margin-bottom:40px;
+    }
+
+
+    .modal{
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background:rgba(0,0,0,0.85);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      visibility:hidden;
+      opacity:0;
+      transition:0.3s;
+      z-index:9999999;
+    }
+    .modal.active{ visibility:visible; opacity:1; }
+
+    .modal-content{
+      background:#2e3b55;
+      padding:30px;
+      border-radius:20px;
+      width:90%; max-width:500px;
+      text-align:center;
+      position:relative;
+      color:#fff;
+      animation:popUp .4s ease;
+    }
+    @keyframes popUp{
+      0%{ transform:scale(0.4); opacity:0; }
+      100%{ transform:scale(1); opacity:1; }
+    }
+
+    .close-modal{
+      position:absolute;
+      top:15px; right:20px;
+      font-size:26px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+ 
+.vip-box {
+  width: 70%;
+  margin: 60px auto;
+  padding: 30px;
+
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 22px;
+  backdrop-filter: blur(12px);
+
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    5px 5px 15px rgba(0, 0, 0, 0.8),
+    -5px -5px 15px rgba(255, 255, 255, 0.05),
+    inset 0 0 18px rgba(255, 255, 255, 0.03);
+
+  transition: 0.35s ease;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+
+.vip-line {
+  font-size: 20px;
+  margin: 12px 0;
+  opacity: 0.35;
+  transition: 0.35s ease;
+  color: #fff;
+}
+
+.vip-box:hover .vip-line {
+  opacity: 0.25;
+}
+
+.vip-line:hover {
+  opacity: 1 !important;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px rgba(255,255,255,0.3);
+}
+:root{
+  --forest-1: #13321a;
+  --forest-2: #234d2b;
+  --accent: #b6ff9c;
+  --glass: rgba(255,255,255,0.1);
+  --white: #fff;
+}
+
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+
+  padding-top:120px; 
+}
+
+
+.nav-header{
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:99999;
+
+  display:flex;
+  justify-content:center;
+
+  padding:18px 0;
+
+  background:rgba(15,25,15,0.55);
+  backdrop-filter:blur(20px);
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.7),
+    0 0 35px rgba(0,0,0,0.4);
+}
+
+.nav-container{
+  width:min(1250px,94%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:12px 28px;
+
+  border-radius:40px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(22px);
+
+  border:none !important;
+  outline:none !important;
+
+  box-shadow:
+    inset 0 2px 8px rgba(255,255,255,0.06),
+    0 10px 35px rgba(0,0,0,0.55);
+
+  transition:0.35s;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  color:#fff;
+  text-shadow:
+    0 2px 6px rgba(0,0,0,0.7),
+    0 0 12px rgba(200,255,200,0.4);
+}
+
+.nav-container ul{
+  list-style:none;
+  display:flex;
+  gap:22px;
+}
+
+.nav-container ul li a{
+  text-decoration:none;
+  padding:12px 28px;
+  color:#eaffe1;
+  font-weight:600;
+  font-size:15px;
+
+  border-radius:40px;
+  position:relative;
+  display:inline-block;
+
+  background:rgba(255,255,255,0.08);
+
+  transition:0.35s ease;
+
+  box-shadow:
+     inset 0 0 8px rgba(255,255,255,0.08),
+     inset 0 -3px 6px rgba(0,0,0,0.28);
+
+  border:none !important;
+}
+
+
+.nav-container ul li a:hover{
+  background:rgba(255,255,255,0.18);
+  color:#b8ff9c;
+
+  transform:translateY(-7px) scale(1.12);
+
+  box-shadow:
+    0 14px 28px rgba(0,0,0,0.6),
+    0 0 22px rgba(150,255,120,0.55),
+    inset 0 0 12px rgba(255,255,255,0.12);
+}
+
+
+.nav-container ul li a.active{
+  background:#1c5d29;
+  color:#fff;
+
+  transform:translateY(-6px) scale(1.1);
+
+  box-shadow:
+    0 16px 32px rgba(0,0,0,0.65),
+    0 0 22px rgba(0,255,120,0.45),
+    inset 0 0 10px rgba(255,255,255,0.15);
+}
+
+
+.nav-container ul li a::after{
+  content:"";
+  position:absolute;
+  bottom:6px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0%;
+  height:3px;
+  background:#b8ff8c;
+  box-shadow:0 0 10px #b8ff8c;
+  transition:0.35s;
+}
+.nav-container ul li a:hover::after{
+  width:75%;
+}
+  </style>
+</head>
+<body>
+
+<header class="nav-header">
+  <div class="nav-container">
+    
+    <div class="logo">National Parks</div>
+
+    <ul>
+    <li><a class="active" href="index.html">Home</a></li>
+<li><a href="park.html">Parks</a></li>
+
+
+      <li><a href="animals.html">Animals</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="sitemap.html">Site Map</a></li>
+      <li><a href="downloads.html">Downloads</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+
+<header class="page-header">
+  <h1>Hluhluwe–Imfolozi Park</h1>
+  <p>South Africa</p>
+</header>
+
+<div class="vip-box">
+  <div class="vip-line">1. Founded in 1895, Hluhluwe–Imfolozi is the oldest officially protected park in Africa, making it historically very important.</div>
+  <div class="vip-line">2.The park is world-famous for its successful “Operation Rhino”, which brought the Southern White Rhino back from near extinction.</div>
+  <div class="vip-line">3. The park contains all of Africa’s Big Five — Lion, Elephant, Buffalo, Leopard, and Rhino — making it a major safari destination.</div>
+  <div class="vip-line">4. With rolling hills, river valleys, savannas, and forests, the park supports hundreds of animal and bird species, making it extremely rich in wildlife.</div>
+  <div class="vip-line">5. The park plays a key role in wildlife protection, breeding programs, anti-poaching units, and scientific research, especially for rhinos.</div>
+  <div class="vip-line">6. The park is split into Hluhluwe (north) with more hills and forests, and Imfolozi (south) which is more open savanna — both offering unique landscapes.</div>
+  <div class="vip-line">7. Located in the heart of Zululand, the area has deep cultural history linked to the Zulu Kingdom, especially King Shaka..</div>
+  <div class="vip-line">8. The park is known for its stunning scenery, including green hills, wide grasslands, and river valleys — perfect for photography and nature viewing.</div>
+</div>
+
+<div class="container">
+
+
+  <div class="gallery">
+
+    <div class="card" data-title="African Lion (Panthera leo)" data-desc="Lions are part of South Africa's famous Big Five and are found in the park. They live in social groups called prides and are apex predators.">
+      <img src="https://as1.ftcdn.net/jpg/03/70/01/74/1000_F_370017416_R31sIGCIP9zcsA5DUOCBKZGYxivetzhA.jpg">
+      <div class="card-caption">African Lion (Panthera leo)</div>
+    </div>
+
+    <div class="card" data-title="Cape Buffalo (Syncerus caffer)" data-desc="A powerful herbivore and another member of the Big Five, Cape buffaloes live in large herds and are known for their strength and protective behavior.">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/African_buffalo_%28Syncerus_caffer_caffer%29_male_with_cattle_egret.jpg/1200px-African_buffalo_%28Syncerus_caffer_caffer%29_male_with_cattle_egret.jpg">
+      <div class="card-caption">Cape Buffalo (Syncerus caffer)</div>
+    </div>
+
+    <div class="card" data-title="Hyena (Crocuta crocuta)" data-desc="Hyenas are scavengers but are also skilled hunters. They live in packs and are known for their laughing sounds.">
+      <img src="https://www.shadowsofafrica.com/media/catalog/product/cache/1/image/900x/040ec09b1e35df139433887a97daa66f/s/p/spotted_hyena.jpg">
+      <div class="card-caption">Hyena (Crocuta crocuta)</div>
+    </div>
+
+    <div class="card" data-title="Giant Kingfisher" data-desc="A large kingfisher found near rivers and lakes. It hunts fish and small amphibians, diving into the water to catch its prey.">
+      <img src="https://cdn.download.ams.birds.cornell.edu/api/v1/asset/221247741/320">
+      <div class="card-caption">Giant Kingfisher</div>
+    </div>
+
+    <div class="card" data-title="Marabou Stork" data-desc="A large, scavenger bird with a distinctive look. Marabou storks are often seen feeding on dead animals and are important scavengers in the ecosystem.">
+      <img src="https://storyteller.travel/wp-content/uploads/2018/01/marabou-stork.jpg">
+      <div class="card-caption">Marabou Stork</div>
+    </div>
+
+    <div class="card" data-title="Giraffe (Giraffa camelopardalis)" data-desc="Giraffes are famous for their long necks and spotted bodies. They are long-distance feeders, primarily eating leaves from trees.">
+      <img src="https://krugerwildlifesafaris.com/img/kruger-wildlife-safaris-giraffe-header-mobile.jpg">
+      <div class="card-caption">Giraffe </div>
+    </div>
+
+    <div class="card" data-title="Hippopotamus (Hippopotamus amphibius)" data-desc="Hippos are large, semi-aquatic mammals that spend much of their time in rivers and lakes. They are territorial animals and can be aggressive when threatened.">
+      <img src="https://media.istockphoto.com/id/531856654/photo/hippopotamus-in-the-water.jpg?s=612x612&w=0&k=20&c=1a9NWBZPZdLDSNvNjzpDAuSrngJMh4efF7uwxxvd1fo=">
+      <div class="card-caption">Hippopotamus</div>
+    </div>
+
+    <div class="card" data-title="Warthog (Phacochoerus africanus)" data-desc="A wild pig species known for its tusks and distinctive face. Warthogs are typically found in savannas and grasslands.">
+      <img src="https://pictureanimal.com/wiki-image/1080/152484868196925441.jpeg">
+      <div class="card-caption">Warthog</div>
+    </div>
+
+  </div>
+
+<div class="map">
+  <iframe width="100%" height="100%" 
+    src="https://maps.google.com/maps?q=-28.2198,31.9519&hl=en&z=11&output=embed" 
+    frameborder="0" style="border:0;" allowfullscreen>
+  </iframe>
+</div>
+
+
+
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <h2 id="modal-title"></h2>
+    <p id="modal-desc"></p>
+  </div>
+</div>
+
+<script>
+
+
+  const navLinks = document.querySelectorAll('.nav-container ul li a');
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', function () {
+
+      navLinks.forEach(a => a.classList.remove('active'));
+      this.classList.add('active');
+
+    });
+  });
+
+
+  const cards = document.querySelectorAll('.card');
+  const modal = document.getElementById('modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalDesc = document.getElementById('modal-desc');
+  const closeModal = document.querySelector('.close-modal');
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      modalTitle.textContent = card.dataset.title;
+      modalDesc.textContent = card.dataset.desc;
+      modal.classList.add('active');
+    });
+  });
+
+  closeModal.onclick = () => modal.classList.remove('active');
+  window.onclick = e => { if(e.target === modal) modal.classList.remove('active'); };
+
+
+  const navbar = document.getElementById("navbar");
+  let lastScroll = 0;
+
+  window.addEventListener("scroll", () => {
+    let current = window.scrollY;
+
+    if(current > lastScroll){
+      navbar.classList.add("shrink");
+    } else {
+      navbar.classList.remove("shrink");
+    }
+
+    lastScroll = current;
+  });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Site Map</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+  background:url("https://images.pexels.com/photos/553575/pexels-photo-553575.jpeg") no-repeat center/cover fixed;
+  padding-top:120px;
+}
+
+
+.nav-header{
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:9999;
+  padding:18px 0;
+  background:rgba(15,25,15,0.55);
+  backdrop-filter:blur(20px);
+  display:flex;
+  justify-content:center;
+}
+
+.nav-container{
+  width:min(1250px,94%);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 28px;
+  border-radius:40px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(22px);
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  color:#fff;
+}
+
+.nav-container ul{
+  list-style:none;
+  display:flex;
+  gap:22px;
+}
+
+.nav-container ul li a{
+  text-decoration:none;
+  padding:12px 28px;
+  color:#eaffe1;
+  font-weight:600;
+  font-size:15px;
+  border-radius:40px;
+  background:rgba(255,255,255,0.08);
+  transition:0.35s;
+}
+
+.nav-container ul li a:hover{
+  background:rgba(255,255,255,0.18);
+  transform:translateY(-7px) scale(1.12);
+}
+
+.nav-container ul li a.active{
+  background:#1c5d29;
+  color:#fff;
+  transform:translateY(-6px) scale(1.1);
+}
+
+
+.main-title{
+  text-align:center;
+  font-size:42px;
+  font-weight:700;
+  margin-bottom:40px;
+  color:#ffffff;
+}
+
+
+.sitemap-container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:40px;
+}
+
+
+.box{
+  background:rgba(0,0,0,0.55);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:22px;
+  padding:25px 30px;
+  backdrop-filter:blur(6px);
+  box-shadow:
+    0 12px 20px rgba(0,0,0,0.45),
+    inset 0 0 10px rgba(255,255,255,0.05);
+  transition:0.3s;
+}
+
+.box:hover{
+  transform:translateY(-8px);
+  box-shadow:
+    0 18px 30px rgba(0,0,0,0.55),
+    inset 0 0 12px rgba(255,255,255,0.08);
+}
+
+.box h2{
+  font-size:26px;
+  margin-bottom:15px;
+  font-weight:600;
+  color:#dfffe0;
+}
+
+
+.box ul{
+  list-style:none;
+  padding-left:5px;
+}
+
+.box ul li{
+  margin:10px 0;
+}
+
+.box ul li a{
+  text-decoration:none;
+  color:#e5ffe1;
+  font-size:18px;
+  transition:0.25s;
+}
+
+.box ul li a:hover{
+  color:#afff9e;
+  padding-left:6px;
+}
+:root{
+  --forest-1: #13321a;
+  --forest-2: #234d2b;
+  --accent: #b6ff9c;
+  --glass: rgba(255,255,255,0.1);
+  --white: #fff;
+}
+
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+  background:url("https://images.pexels.com/photos/553575/pexels-photo-553575.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500") no-repeat center/cover fixed;
+
+  padding-top:120px; 
+}
+
+
+.nav-header{
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:99999;
+
+  display:flex;
+  justify-content:center;
+
+  padding:18px 0;
+
+  background:rgba(15,25,15,0.55);
+  backdrop-filter:blur(20px);
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.7),
+    0 0 35px rgba(0,0,0,0.4);
+}
+
+.nav-container{
+  width:min(1250px,94%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:12px 28px;
+
+  border-radius:40px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(22px);
+
+  border:none !important;
+  outline:none !important;
+
+  box-shadow:
+    inset 0 2px 8px rgba(255,255,255,0.06),
+    0 10px 35px rgba(0,0,0,0.55);
+
+  transition:0.35s;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  color:#fff;
+  text-shadow:
+    0 2px 6px rgba(0,0,0,0.7),
+    0 0 12px rgba(200,255,200,0.4);
+}
+
+.nav-container ul{
+  list-style:none;
+  display:flex;
+  gap:22px;
+}
+
+.nav-container ul li a{
+  text-decoration:none;
+  padding:12px 28px;
+  color:#eaffe1;
+  font-weight:600;
+  font-size:15px;
+
+  border-radius:40px;
+  position:relative;
+  display:inline-block;
+
+  background:rgba(255,255,255,0.08);
+
+  transition:0.35s ease;
+
+  box-shadow:
+     inset 0 0 8px rgba(255,255,255,0.08),
+     inset 0 -3px 6px rgba(0,0,0,0.28);
+
+  border:none !important;
+}
+
+
+.nav-container ul li a:hover{
+  background:rgba(255,255,255,0.18);
+  color:#b8ff9c;
+
+  transform:translateY(-7px) scale(1.12);
+
+  box-shadow:
+    0 14px 28px rgba(0,0,0,0.6),
+    0 0 22px rgba(150,255,120,0.55),
+    inset 0 0 12px rgba(255,255,255,0.12);
+}
+
+
+.nav-container ul li a.active{
+  background:#1c5d29;
+  color:#fff;
+
+  transform:translateY(-6px) scale(1.1);
+
+  box-shadow:
+    0 16px 32px rgba(0,0,0,0.65),
+    0 0 22px rgba(0,255,120,0.45),
+    inset 0 0 10px rgba(255,255,255,0.15);
+}
+
+
+.nav-container ul li a::after{
+  content:"";
+  position:absolute;
+  bottom:6px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0%;
+  height:3px;
+  background:#b8ff8c;
+  box-shadow:0 0 10px #b8ff8c;
+  transition:0.35s;
+}
+.nav-container ul li a:hover::after{
+  width:75%;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="nav-header">
+  <div class="nav-container">
+    <div class="logo">National Parks</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="park.html">Parks</a></li>
+      <li><a href="animals.html">Animals</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a class="active" href="sitemap.html">Site Map</a></li>
+      <li><a href="downloads.html">Downloads</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<h1 class="main-title">📌 Site Map</h1>
+
+<div class="sitemap-container">
+
+  <div class="box">
+    <h2>Main Pages</h2>
+    <ul>
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="park.html">🏞 Parks</a></li>
+      <li><a href="animals.html">🐾 Animals</a></li>
+      <li><a href="downloads.html">⬇ Downloads</a></li>
+      <li><a href="contact.html">✉ Contact</a></li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>All Park Detail Pages</h2>
+    <ul>
+      <li><a href="kakadu.html">Kakadu National Park</a></li>
+      <li><a href="Chitwan.html">Chitwan National Park</a></li>
+      <li><a href="Jiuzhaigou.html">Jiuzhaigou National Park</a></li>
+      <li><a href="Bromo Tengger.html">Bromo Tengger Semeru Park</a></li>
+      <li><a href="Hluhluwe–Imfolozi.html">Hluhluwe–Imfolozi Park</a></li>
+      <li><a href="Swiss.html">Swiss National Park</a></li>
+      <li><a href="Galápagos.html">Galápagos Park</a></li>
+      <li><a href="Serengeti.html">Serengeti National Park</a></li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>All Animal Pages</h2>
+    <ul>
+      <li><a href="tiger.html">Tiger</a></li>
+      <li><a href="#">Lion</a></li>
+      <li><a href="gaint.html">Giant Panda</a></li>
+      <li><a href="White Rhino.html">White Rhino</a></li>
+      <li><a href="Crocodile.html">Crocodile</a></li>
+      <li><a href="Rusa Deer.html">Rusa Deer</a></li>
+      <li><a href="Giant Tortoise.html">Giant Tortoise</a></li>
+      <li><a href="Red Deer.html">Red Deer</a></li>
+    </ul>
+  </div>
+
+</div>
+
+</body>
+</html>

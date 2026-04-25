@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bromo Tengger Semeru Park</title>
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Poppins', sans-serif; background:#111; color:#fff; }
+
+   
+    .nav-header{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:999999;
+      display:flex;
+      justify-content:center;
+      padding:18px 0;
+      background:rgba(20,20,35,0.55);
+      backdrop-filter:blur(25px);
+      box-shadow:0 20px 45px rgba(0,0,0,0.8), inset 0 0 15px rgba(255,255,255,0.04);
+      transition:0.35s ease;
+    }
+
+
+    .nav-header.shrink {
+      padding:8px 0;
+      background:rgba(20,20,35,0.75);
+      backdrop-filter:blur(30px);
+    }
+
+    .nav-container{
+      width:min(1250px,94%);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 30px;
+      border-radius:40px;
+      background:rgba(255,255,255,0.07);
+      backdrop-filter:blur(25px);
+      border:1px solid rgba(255,255,255,0.15);
+      box-shadow:inset 0 2px 10px rgba(255,255,255,0.1), inset 0 -3px 8px rgba(0,0,0,0.45), 0 18px 35px rgba(0,0,0,0.6);
+      transition:0.35s ease;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      letter-spacing:1px;
+      color:#fff;
+      text-shadow:0 3px 10px rgba(0,0,0,0.8),0 0 15px rgba(150,255,200,0.45);
+      transition:0.3s;
+    }
+
+    .nav-container ul{
+      list-style:none;
+      display:flex;
+      gap:25px;
+    }
+
+    .nav-container ul li a{
+      text-decoration:none;
+      padding:12px 28px;
+      font-size:15px;
+      font-weight:600;
+      color:#e4ffe7;
+      background:rgba(255,255,255,0.05);
+      border-radius:40px;
+      position:relative;
+      overflow:hidden;
+      transition:0.35s ease;
+      box-shadow:inset 0 0 10px rgba(255,255,255,0.1), inset 0 -4px 6px rgba(0,0,0,0.4);
+    }
+
+
+    .nav-container ul li a::after{
+      content:"";
+      position:absolute;
+      bottom:7px;
+      left:50%;
+      transform:translateX(-50%);
+      width:0%;
+      height:3px;
+      background:#9affb0;
+      transition:0.35s;
+      box-shadow:0 0 15px #9affb0;
+    }
+    .nav-container ul li a:hover::after{
+      width:85%;
+    }
+
+
+    .nav-container ul li a:hover{
+      background:rgba(255,255,255,0.18);
+      color:#c0ffc5;
+      transform:translateY(-6px) scale(1.12);
+      box-shadow:0 18px 35px rgba(0,0,0,0.6),0 0 25px rgba(120,255,120,0.5),inset 0 0 15px rgba(255,255,255,0.15);
+    }
+
+    .nav-container ul li a.active{
+      background:#0f5132;
+      color:#fff;
+      transform:translateY(-6px) scale(1.12);
+      box-shadow:0 18px 35px rgba(0,0,0,0.6), 0 0 25px rgba(0,255,120,0.45), inset 0 0 18px rgba(255,255,255,0.18);
+    }
+    .nav-container ul li a.active::after{ width:70%; }
+
+  
+    header.page-header {
+      margin-top:150px;
+      text-align: center;
+      padding: 40px 20px;
+      background: #2e3b55;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+    }
+    header.page-header h1 {
+      font-family:'Montserrat', sans-serif;
+      font-size:48px;
+      margin-bottom:10px;
+    }
+    header.page-header p {
+      font-size:22px;
+      color:#ddd;
+    }
+
+    .container { max-width:1200px; margin:30px auto; padding:0 20px; }
+
+  
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:25px;
+      justify-items:center;
+      margin-bottom:40px;
+    }
+
+    .card {
+      background:#222;
+      border-radius:20px;
+      overflow:hidden;
+      width:280px;
+      height:200px;
+      transition:transform .4s, box-shadow .4s;
+      transform-style:preserve-3d;
+      cursor:pointer;
+    }
+
+    .card img {
+      width:100%;
+      height:150px;
+      object-fit:cover;
+      border-radius:20px 20px 0 0;
+      transition:transform .4s;
+    }
+
+    .card-caption {
+      padding:10px;
+      text-align:center;
+      font-size:16px;
+      font-weight:600;
+    }
+
+    .card:hover {
+      transform:rotateY(8deg) rotateX(4deg) scale(1.05);
+      box-shadow:0 20px 40px rgba(0,0,0,0.7);
+    }
+    .card:hover img {
+      transform:scale(1.1);
+    }
+
+ 
+    .map {
+      width:100%;
+      height:500px;
+      border-radius:20px;
+      overflow:hidden;
+      margin-bottom:40px;
+    }
+
+
+    .modal{
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background:rgba(0,0,0,0.85);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      visibility:hidden;
+      opacity:0;
+      transition:0.3s;
+      z-index:9999999;
+    }
+    .modal.active{ visibility:visible; opacity:1; }
+
+    .modal-content{
+      background:#2e3b55;
+      padding:30px;
+      border-radius:20px;
+      width:90%; max-width:500px;
+      text-align:center;
+      position:relative;
+      color:#fff;
+      animation:popUp .4s ease;
+    }
+    @keyframes popUp{
+      0%{ transform:scale(0.4); opacity:0; }
+      100%{ transform:scale(1); opacity:1; }
+    }
+
+    .close-modal{
+      position:absolute;
+      top:15px; right:20px;
+      font-size:26px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+.vip-box {
+  width: 70%;
+  margin: 60px auto;
+  padding: 30px;
+
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 22px;
+  backdrop-filter: blur(12px);
+
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    5px 5px 15px rgba(0, 0, 0, 0.8),
+    -5px -5px 15px rgba(255, 255, 255, 0.05),
+    inset 0 0 18px rgba(255, 255, 255, 0.03);
+
+  transition: 0.35s ease;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+.vip-line {
+  font-size: 20px;
+  margin: 12px 0;
+  opacity: 0.35;
+  transition: 0.35s ease;
+  color: #fff;
+}
+
+
+.vip-box:hover .vip-line {
+  opacity: 0.25;
+}
+
+.vip-line:hover {
+  opacity: 1 !important;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px rgba(255,255,255,0.3);
+}
+:root{
+  --forest-1: #13321a;
+  --forest-2: #234d2b;
+  --accent: #b6ff9c;
+  --glass: rgba(255,255,255,0.1);
+  --white: #fff;
+}
+
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+
+  padding-top:120px; 
+}
+
+
+.nav-header{
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:99999;
+
+  display:flex;
+  justify-content:center;
+
+  padding:18px 0;
+
+  background:rgba(15,25,15,0.55);
+  backdrop-filter:blur(20px);
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.7),
+    0 0 35px rgba(0,0,0,0.4);
+}
+
+.nav-container{
+  width:min(1250px,94%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:12px 28px;
+
+  border-radius:40px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(22px);
+
+  border:none !important;
+  outline:none !important;
+
+  box-shadow:
+    inset 0 2px 8px rgba(255,255,255,0.06),
+    0 10px 35px rgba(0,0,0,0.55);
+
+  transition:0.35s;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  color:#fff;
+  text-shadow:
+    0 2px 6px rgba(0,0,0,0.7),
+    0 0 12px rgba(200,255,200,0.4);
+}
+
+.nav-container ul{
+  list-style:none;
+  display:flex;
+  gap:22px;
+}
+
+.nav-container ul li a{
+  text-decoration:none;
+  padding:12px 28px;
+  color:#eaffe1;
+  font-weight:600;
+  font-size:15px;
+
+  border-radius:40px;
+  position:relative;
+  display:inline-block;
+
+  background:rgba(255,255,255,0.08);
+
+  transition:0.35s ease;
+
+  box-shadow:
+     inset 0 0 8px rgba(255,255,255,0.08),
+     inset 0 -3px 6px rgba(0,0,0,0.28);
+
+  border:none !important;
+}
+
+
+.nav-container ul li a:hover{
+  background:rgba(255,255,255,0.18);
+  color:#b8ff9c;
+
+  transform:translateY(-7px) scale(1.12);
+
+  box-shadow:
+    0 14px 28px rgba(0,0,0,0.6),
+    0 0 22px rgba(150,255,120,0.55),
+    inset 0 0 12px rgba(255,255,255,0.12);
+}
+
+
+.nav-container ul li a.active{
+  background:#1c5d29;
+  color:#fff;
+
+  transform:translateY(-6px) scale(1.1);
+
+  box-shadow:
+    0 16px 32px rgba(0,0,0,0.65),
+    0 0 22px rgba(0,255,120,0.45),
+    inset 0 0 10px rgba(255,255,255,0.15);
+}
+
+
+.nav-container ul li a::after{
+  content:"";
+  position:absolute;
+  bottom:6px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0%;
+  height:3px;
+  background:#b8ff8c;
+  box-shadow:0 0 10px #b8ff8c;
+  transition:0.35s;
+}
+.nav-container ul li a:hover::after{
+  width:75%;
+}
+  </style>
+</head>
+<body>
+
+<header class="nav-header">
+  <div class="nav-container">
+    
+    <div class="logo">National Parks</div>
+
+    <ul>
+    <li><a class="active" href="index.html">Home</a></li>
+<li><a href="park.html">Parks</a></li>
+
+
+      <li><a href="animals.html">Animals</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="sitemap.html">Site Map</a></li>
+      <li><a href="downloads.html">Downloads</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+
+<header class="page-header">
+  <h1>Bromo Tengger Semeru Park</h1>
+  <p>Indonesia</p>
+</header>
+
+<div class="vip-box">
+  <div class="vip-line">1. Bromo Tengger Semeru National Park is currently on the UNESCO World Heritage tentative list due to its geological and cultural significance. The park is considered one of Indonesia's most stunning natural sites.</div>
+  <div class="vip-line">2. The park is home to Mount Bromo, one of Indonesia's most iconic volcanoes, and Mount Semeru, the highest volcano in Java. Mount Semeru is also an active volcano, frequently erupting and contributing to the park's dynamic landscape.</div>
+  <div class="vip-line">3. One of the major attractions of the park is the sunrise over Mount Bromo. Tourists often hike or take a jeep to the Pananjakan viewpoint, where they can watch the sun rise over the Bromo crater, creating a magical scene with misty valleys and smoking volcanoes.</div>
+  <div class="vip-line">4.The park contains a vast sea of sand that surrounds Mount Bromo, known as Pasir Berbisik ("Whispering Sands"). This surreal, otherworldly landscape is a highlight of the park and is often used as a backdrop for photography and films.</div>
+  <div class="vip-line">5. The Tenggerese people, an indigenous ethnic group, live around the Bromo volcano. They are known for their blend of Hinduism and local animist beliefs. The Tenggerese regard Mount Bromo as sacred and perform the Yadnya Kasada festival, during which offerings are thrown into the volcano to honor the mountain gods.</div>
+  <div class="vip-line">6.The park is not just famous for its volcanic landscapes; it is also home to a variety of flora and fauna. It contains tropical forests, savannahs, and alpine meadows. Common animals found here include Javanese eagles, wild boars, civet cats, and even Java’s rare flora like the edible fern and tropical orchids.</div>
+  <div class="vip-line">7. For adventure enthusiasts, the park offers incredible trekking opportunities, including the climb to Mount Semeru. While climbing Semeru is challenging and requires permits, it’s a rewarding experience for serious trekkers. Bromo can be easily accessed by a short trek from the sea of sand.</div>
+  <div class="vip-line">8. Bromo Tengger Semeru National Park is easily accessible from major cities like Malang and Surabaya in East Java, making it a popular tourist destination. It’s a convenient stop for both domestic and international visitors, with a variety of accommodation options nearby, ranging from guesthouses to luxury resorts.</div>
+</div>
+
+<div class="container">
+
+
+  <div class="gallery">
+
+    <div class="card" data-title="Javan Leopard" data-desc="The Javan Leopard is the top predator of the region and extremely rare.
+It hides in dense forests and hunts deer, monkeys, and wild pigs.
+Its survival in the park shows how important these protected forests are.">
+      <img src="https://thumbs.dreamstime.com/b/male-javan-leopard-panthera-pardus-melas-java-indonesia-portrait-large-red-spotted-against-background-trees-bushes-378853141.jpg">
+      <div class="card-caption">Javan Leopard</div>
+    </div>
+
+    <div class="card" data-title="Javan Hawk-Eagle" data-desc="Known as Indonesia’s “national bird,” it soars over volcano slopes.
+Its sharp eyesight helps it hunt reptiles and small mammals.
+The species is endangered and protected within the park.">
+      <img src="https://miro.medium.com/v2/resize:fit:1400/1*9ubEOWk8ivqAIfT2CiTdtQ.png">
+      <div class="card-caption">Javan Hawk-Eagle</div>
+    </div>
+
+    <div class="card" data-title="Javan Langur (Javan Lutung)" data-desc="A black or reddish monkey that lives in social groups in forest canopies.
+It feeds on leaves, fruits, and flowers found in highland forests.
+Habitat loss makes the park one of its safest remaining homes.">
+      <img src="https://i.pinimg.com/564x/6b/a5/65/6ba56556a58eae95780cdfcf700a44a1.jpg">
+      <div class="card-caption">Javan Langur (Javan Lutung)</div>
+    </div>
+
+    <div class="card" data-title="Wild Boar" data-desc="A strong and adaptable animal found throughout the park.
+It digs for roots, worms, and fruits using its powerful snout.
+Wild boars help turn soil and maintain forest health.">
+      <img src="https://img.jakpost.net/c/2019/09/05/2019_09_05_79070_1567654525._large.jpg">
+      <div class="card-caption">Wild Boar</div>
+    </div>
+
+    <div class="card" data-title="Javan Ferret-Badger" data-desc="A small carnivore active mostly at night.
+It hunts insects, small reptiles, and eggs in forest undergrowth.
+Its presence shows a healthy forest ecosystem.">
+      <img src="https://factsanddetails.com/archives/002/202501/large-9a1d32844bcd56e7c32eac27626e7eb3fef8f3baeec27a3edaa2a7d9b416e3e0.jpg">
+      <div class="card-caption">Javan Ferret-Badger</div>
+    </div>
+
+    <div class="card" data-title="Wild Boar" data-desc="Strong and aggressive, wild boars dig for roots and tubers. They are common prey for tigers and leopards.">
+      <img src="https://t4.ftcdn.net/jpg/01/96/73/33/360_F_196733358_lh68FKcttZ3yh3xFiPD2rJaA59A1StU3.jpg">
+      <div class="card-caption">Wild Boar</div>
+    </div>
+
+    <div class="card" data-title="Green Junglefowl" data-desc="The Green Junglefowl is a colorful bird that roams open grasslands and bushes. Its bright feathers and loud calls make it easy to identify. It is considered the wild ancestor of the modern chicken.">
+      <img src="https://ferrebeekeeper.wordpress.com/wp-content/uploads/2015/11/100223-junglefowl-f.jpg">
+      <div class="card-caption">Green Junglefowl</div>
+    </div>
+
+    <div class="card" data-title="Javan Slow Loris" data-desc="The Javan Slow Loris is a small primate with large round eyes made for night vision. It moves slowly through branches and feeds on fruits, insects, and tree sap. This species is endangered due to illegal trade, making protected parks crucial.">
+      <img src="https://cdn.britannica.com/64/188564-050-D9DF9913/Lorises-trees-ground.jpg">
+      <div class="card-caption">Javan Slow Loris</div>
+    </div>
+
+  </div>
+
+<div class="map">
+  <iframe width="100%" height="100%"
+    src="https://maps.google.com/maps?q=-8.032152,112.939081&hl=en&z=11&output=embed"
+    frameborder="0" style="border:0;" allowfullscreen>
+  </iframe>
+</div>
+
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <h2 id="modal-title"></h2>
+    <p id="modal-desc"></p>
+  </div>
+</div>
+
+<script>
+
+  const navLinks = document.querySelectorAll('.nav-container ul li a');
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', function () {
+
+      navLinks.forEach(a => a.classList.remove('active'));
+      this.classList.add('active');
+
+    });
+  });
+
+
+  const cards = document.querySelectorAll('.card');
+  const modal = document.getElementById('modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalDesc = document.getElementById('modal-desc');
+  const closeModal = document.querySelector('.close-modal');
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      modalTitle.textContent = card.dataset.title;
+      modalDesc.textContent = card.dataset.desc;
+      modal.classList.add('active');
+    });
+  });
+
+  closeModal.onclick = () => modal.classList.remove('active');
+  window.onclick = e => { if(e.target === modal) modal.classList.remove('active'); };
+
+
+  const navbar = document.getElementById("navbar");
+  let lastScroll = 0;
+
+  window.addEventListener("scroll", () => {
+    let current = window.scrollY;
+
+    if(current > lastScroll){
+      navbar.classList.add("shrink");
+    } else {
+      navbar.classList.remove("shrink");
+    }
+
+    lastScroll = current;
+  });
+
+</script>
+
+</body>
+</html>

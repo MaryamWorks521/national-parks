@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>National Parks Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --accent:#b6ff9c;
+  --white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;color:#fff;
+  background:url("https://images.pexels.com/photos/553575/pexels-photo-553575.jpeg") no-repeat center/cover fixed;
+  padding-top:120px;
+}
+
+/* NAVBAR */
+.nav-header{
+  width:100%;position:fixed;top:0;left:0;z-index:999;
+  display:flex;justify-content:center;padding:18px 0;
+  background:rgba(15,25,15,0.55);backdrop-filter:blur(20px);
+}
+.nav-container{
+  width:min(1250px,94%);display:flex;align-items:center;justify-content:space-between;
+  padding:12px 28px;background:rgba(255,255,255,0.05);border-radius:40px;backdrop-filter:blur(20px);
+}
+.logo{font-size:28px;font-weight:700;}
+.nav-container ul{display:flex;gap:22px;list-style:none;}
+.nav-container ul li a{
+  text-decoration:none;padding:12px 28px;color:#eaffe1;
+  background:rgba(255,255,255,0.08);border-radius:40px;font-weight:600;transition:0.3s;
+}
+.nav-container ul li a:hover{background:rgba(255,255,255,0.18);transform:scale(1.12);}
+.nav-container ul li a.active{background:#1c5d29;color:white;}
+
+/* CARDS */
+.section{max-width:1200px;margin:30px auto;padding:20px;background:rgba(0,0,0,0.55);border-radius:22px;}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.park-card{position:relative;background:rgba(255,255,255,0.12);padding:12px;border-radius:20px;border:1px solid rgba(255,255,255,0.3);backdrop-filter:blur(6px);transition:0.4s;}
+.park-card:hover{transform:scale(1.05);}
+.country-badge{position:absolute;top:12px;left:12px;background:rgba(0,0,0,0.78);padding:5px 14px;font-size:13px;font-weight:700;border-radius:18px;box-shadow:0 4px 10px rgba(0,0,0,0.6);}
+.learn-btn{background:#1c5d29;padding:10px 20px;border-radius:16px;display:inline-block;text-decoration:none;color:white;font-weight:600;margin-top:10px;cursor:pointer;transition:0.3s;}
+.learn-btn:hover{background:#4e342e;transform:scale(1.08);}
+
+/* MODAL */
+.modal{position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.65);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:center;opacity:0;pointer-events:none;transition:0.4s ease;z-index:99999;}
+.modal.active{opacity:1;pointer-events:auto;}
+.modal-box{width:85%;max-width:500px;background:rgba(255,255,255,0.1);backdrop-filter:blur(12px);padding:25px;border-radius:22px;transform:translateY(200px) scale(0.7);transition:0.45s;border:1px solid rgba(255,255,255,0.3);box-shadow:0 10px 50px rgba(0,0,0,0.7);}
+.modal.active .modal-box{transform:translateY(0px) scale(1);}
+.close-btn{position:absolute;top:10px;right:20px;font-size:26px;cursor:pointer;color:white;font-weight:700;transition:0.2s;}
+.close-btn:hover{transform:scale(1.2);color:#ff9f9f;}
+.modal-img{width:100%;height:180px;border-radius:14px;object-fit:cover;margin-bottom:10px;}
+.readMoreBtn{margin-top:12px;padding:10px 20px;background:#28a745;color:white;border-radius:14px;cursor:pointer;display:inline-block;font-weight:600;transition:0.3s;}
+.readMoreBtn:hover{transform:scale(1.08);background:#1e7e34;}
+#extraText{margin-top:12px;line-height:1.6;display:none;}
+:root{
+  --forest-1: #13321a;
+  --forest-2: #234d2b;
+  --accent: #b6ff9c;
+  --glass: rgba(255,255,255,0.1);
+  --white: #fff;
+}
+
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+  background:url("https://images.pexels.com/photos/553575/pexels-photo-553575.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500") no-repeat center/cover fixed;
+
+  padding-top:120px; 
+}
+
+
+.nav-header{
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:99999;
+
+  display:flex;
+  justify-content:center;
+
+  padding:18px 0;
+
+  background:rgba(15,25,15,0.55);
+  backdrop-filter:blur(20px);
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.7),
+    0 0 35px rgba(0,0,0,0.4);
+}
+
+.nav-container{
+  width:min(1250px,94%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:12px 28px;
+
+  border-radius:40px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(22px);
+
+  border:none !important;
+  outline:none !important;
+
+  box-shadow:
+    inset 0 2px 8px rgba(255,255,255,0.06),
+    0 10px 35px rgba(0,0,0,0.55);
+
+  transition:0.35s;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  color:#fff;
+  text-shadow:
+    0 2px 6px rgba(0,0,0,0.7),
+    0 0 12px rgba(200,255,200,0.4);
+}
+
+.nav-container ul{
+  list-style:none;
+  display:flex;
+  gap:22px;
+}
+
+.nav-container ul li a{
+  text-decoration:none;
+  padding:12px 28px;
+  color:#eaffe1;
+  font-weight:600;
+  font-size:15px;
+
+  border-radius:40px;
+  position:relative;
+  display:inline-block;
+
+  background:rgba(255,255,255,0.08);
+
+  transition:0.35s ease;
+
+  box-shadow:
+     inset 0 0 8px rgba(255,255,255,0.08),
+     inset 0 -3px 6px rgba(0,0,0,0.28);
+
+  border:none !important;
+}
+
+
+.nav-container ul li a:hover{
+  background:rgba(255,255,255,0.18);
+  color:#b8ff9c;
+
+  transform:translateY(-7px) scale(1.12);
+
+  box-shadow:
+    0 14px 28px rgba(0,0,0,0.6),
+    0 0 22px rgba(150,255,120,0.55),
+    inset 0 0 12px rgba(255,255,255,0.12);
+}
+
+
+.nav-container ul li a.active{
+  background:#1c5d29;
+  color:#fff;
+
+  transform:translateY(-6px) scale(1.1);
+
+  box-shadow:
+    0 16px 32px rgba(0,0,0,0.65),
+    0 0 22px rgba(0,255,120,0.45),
+    inset 0 0 10px rgba(255,255,255,0.15);
+}
+
+
+.nav-container ul li a::after{
+  content:"";
+  position:absolute;
+  bottom:6px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0%;
+  height:3px;
+  background:#b8ff8c;
+  box-shadow:0 0 10px #b8ff8c;
+  transition:0.35s;
+}
+.nav-container ul li a:hover::after{
+  width:75%;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="nav-header">
+  <div class="nav-container">
+    <div class="logo">National Parks</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a class="active" href="park.html">Parks</a></li>
+      <li><a href="animals.html">Animals</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="sitemap.html">Site Map</a></li>
+      <li><a href="downloads.html">Downloads</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+
+<div class="section">
+  <div class="cards">
+
+
+<div class="park-card">
+  <span class="country-badge">USA</span>
+  <img src="https://media.audleytravel.com/-/media/images/home/canada-and-the-usa/usa/places/gi_176679729_grand_prismatic_spring_yellowstone_national_park_3000x1000.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Yellowstone National Park</h2>
+  <p>🌡 Climate: Cool Temperate • ⭐ 4.9</p>
+  <div class="learn-btn" onclick="openModal('Yellowstone','USA','Grizzly Bear','Cool Temperate','https://media.audleytravel.com/-/media/images/home/canada-and-the-usa/usa/places/gi_176679729_grand_prismatic_spring_yellowstone_national_park_3000x1000.jpg')">Learn More</div>
+</div>
+
+
+<div class="park-card">
+  <span class="country-badge">Tanzania</span>
+  <img src="https://www.discoverzanzibar.net/wp-content/uploads/2024/08/sen001.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Serengeti National Park</h2>
+  <p>🌡 Climate: Warm Savanna • ⭐ 4.9</p>
+  <div class="learn-btn" onclick="openModal('Serengeti','Tanzania','Lion','Warm Savanna','https://www.discoverzanzibar.net/wp-content/uploads/2024/08/sen001.jpg')">Learn More</div>
+</div>
+
+<div class="park-card">
+  <span class="country-badge">Canada</span>
+  <img src="https://static.toiimg.com/photo/55704503/.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Banff National Park</h2>
+  <p>🌡 Climate: Cold Alpine • ⭐ 4.8</p>
+  <div class="learn-btn" onclick="openModal('Banff','Canada','Elk','Cold Alpine','https://static.toiimg.com/photo/55704503/.jpg')">Learn More</div>
+</div>
+
+
+<div class="park-card">
+  <span class="country-badge">South Africa</span>
+  <img src="https://www.masaimaramigration.com/wp-content/uploads/2021/11/kruger-national-park.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Kruger National Park</h2>
+  <p>🌡 Climate: Hot Semi-Arid • ⭐ 4.8</p>
+  <div class="learn-btn" onclick="openModal('Kruger','South Africa','Rhinoceros','Hot Semi-Arid','https://www.masaimaramigration.com/wp-content/uploads/2021/11/kruger-national-park.jpg')">Learn More</div>
+</div>
+
+
+<div class="park-card">
+  <span class="country-badge">Australia</span>
+  <img src="https://www.bigworldsmallpockets.com/wp-content/uploads/2016/10/Kakadu-NP-Entrance.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Kakadu National Park</h2>
+  <p>🌡 Climate: Tropical Monsoon
+</p>
+  <div class="learn-btn" onclick="openModal('Kakadu','Australia','Saltwater Crocodile','Tropical Monsoon','https://www.bigworldsmallpockets.com/wp-content/uploads/2016/10/Kakadu-NP-Entrance.jpg')">Learn More</div>
+</div>
+
+
+<div class="park-card">
+  <span class="country-badge">China</span>
+  <img src="https://news.cgtn.com/news/3d3d674e7a63444e30457a6333566d54/img/a48e5b78ca3e4b7bb6a2a44b2a970bd3/a48e5b78ca3e4b7bb6a2a44b2a970bd3.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Jiuzhaigou National Park</h2>
+  <p>🌡 Climate: Cool Mountain • ⭐ 4.9
+</p>
+  <div class="learn-btn" onclick="openModal('Jiuzhaigou','China','Panda','Cool Mountain ','https://news.cgtn.com/news/3d3d674e7a63444e30457a6333566d54/img/a48e5b78ca3e4b7bb6a2a44b2a970bd3/a48e5b78ca3e4b7bb6a2a44b2a970bd3.jpg')">Learn More</div>
+</div>
+
+<div class="park-card">
+  <span class="country-badge">USA</span>
+  <img src="https://res.cloudinary.com/aenetworks/image/upload/c_fill,ar_2,w_3840,h_1920,g_auto/dpr_auto/f_auto/q_auto:eco/v1/yosemite-national-park-gettyimages-113633316?_a=BAVAZGID0" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Yosemite National Park</h2>
+  <p>🌡 Climate: Warm Continental • ⭐ 4.8
+</p>
+  <div class="learn-btn" onclick="openModal('Yosemite','USA','Black Bear','Warm Continental ','https://res.cloudinary.com/aenetworks/image/upload/c_fill,ar_2,w_3840,h_1920,g_auto/dpr_auto/f_auto/q_auto:eco/v1/yosemite-national-park-gettyimages-113633316?_a=BAVAZGID0')">Learn More</div>
+</div>
+
+
+<div class="park-card">
+  <span class="country-badge">Ecuador</span>
+  <img src="https://res.cloudinary.com/aenetworks/image/upload/c_fill,ar_2,w_3840,h_1920,g_auto/dpr_auto/f_auto/q_auto:eco/v1/yosemite-national-park-gettyimages-113633316?_a=BAVAZGID0" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Galápagos National Park</h2>
+  <p>🌡 Climate: Dry Tropical • ⭐ 4.9</p>
+  <div class="learn-btn" onclick="openModal('Galápagos','Ecuador','Sea Lion','Dry Tropical ','https://res.cloudinary.com/aenetworks/image/upload/c_fill,ar_2,w_3840,h_1920,g_auto/dpr_auto/f_auto/q_auto:eco/v1/yosemite-national-park-gettyimages-113633316?_a=BAVAZGID0')">Learn More</div>
+</div>
+
+
+<div class="park-card">
+  <span class="country-badge">Nepal</span>
+  <img src="https://tigerencounter.com/wp-content/uploads/2019/11/Getting-Chitwan-NP-1024x384.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Chitwan National Park</h2>
+  <p>🌡 Climate: Tropical Humid • ⭐ 4.8</p>
+  <div class="learn-btn" onclick="openModal('Chitwan','Nepal','One-horned Rhino','Tropical Humidl','https://tigerencounter.com/wp-content/uploads/2019/11/Getting-Chitwan-NP-1024x384.jpg')">Learn More</div>
+</div>
+
+
+<div class="park-card">
+  <span class="country-badge">Switzerland</span>
+  <img src="https://pakistantourntravel.com/wp-content/uploads/2020/01/Swiss-National-Park-Zernez.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Swiss National Park</h2>
+  <p>🌡 Climate: Alpine Cold • ⭐ 4.9</p>
+  <div class="learn-btn" onclick="openModal('Swiss National Park','Switzerland','Ibex','Alpine Cold','https://pakistantourntravel.com/wp-content/uploads/2020/01/Swiss-National-Park-Zernez.jpg')">Learn More</div>
+</div>
+
+
+<div class="park-card">
+  <span class="country-badge">Chile</span>
+  <img src="https://www.gochile.cl/fotos/header/64494-istock_000044328830_medium.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Torres del Paine National Park</h2>
+  <p>🌡 Climate: Cold Windy • ⭐ 4.9</p>
+  <div class="learn-btn" onclick="openModal('Torres del Paine','Chile','Guanaco','Cold Windy','https://www.gochile.cl/fotos/header/64494-istock_000044328830_medium.jpg')">Learn More</div>
+</div>
+
+
+<div class="park-card">
+  <span class="country-badge">USA</span>
+  <img src="https://c8.alamy.com/comp/DJ3GX5/entrance-sign-to-great-smoky-mountains-national-park-near-cherokee-DJ3GX5.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Great Smoky Mountains National Park</h2>
+  <p>🌡 Climate: Humid Temperate • ⭐ 4.8</p>
+  <div class="learn-btn" onclick="openModal('Great Smoky Mountains','USA','Black Bear','Humid Temperate','https://c8.alamy.com/comp/DJ3GX5/entrance-sign-to-great-smoky-mountains-national-park-near-cherokee-DJ3GX5.jpg')">Learn More</div>
+</div>
+
+
+<div class="park-card">
+  <span class="country-badge">Croatia</span>
+  <img src="https://res.cloudinary.com/manawa/image/private/f_auto,c_limit,w_3840,q_auto/b3sljoetxhrwmosqp5ds" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Plitvice Lakes National Park</h2>
+  <p>🌡 Climate: Moderate Continental • ⭐ 4.9</p>
+  <div class="learn-btn" onclick="openModal('Plitvice Lakes','Croatia','Brown Bear','Moderate Continental','https://res.cloudinary.com/manawa/image/private/f_auto,c_limit,w_3840,q_auto/b3sljoetxhrwmosqp5ds')">Learn More</div>
+</div>
+
+
+<div class="park-card">
+  <span class="country-badge">Kenya</span>
+  <img src="https://www.gorillatrekkingtoursandsafaris.com/wp-content/uploads/2023/10/africa-best-game-reserves-maasai-mara-national-reserve-730x450.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Masai Mara National Reserve</h2>
+  <p>🌡 Climate: Warm Savanna • ⭐ 4.9</p>
+  <div class="learn-btn" onclick="openModal('Masai Mara','Kenya','Cheetah','Warm Savanna','https://www.gorillatrekkingtoursandsafaris.com/wp-content/uploads/2023/10/africa-best-game-reserves-maasai-mara-national-reserve-730x450.jpg')">Learn More</div>
+</div>
+
+
+<div class="park-card">
+  <span class="country-badge">New Zealand</span>
+  <img src="https://resources.thomascook.in/images/holidays/sightSeeing/milford-sound-min.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Fiordland National Park</h2>
+  <p>🌡 Climate: Wet Maritime • ⭐ 4.8</p>
+  <div class="learn-btn" onclick="openModal('Fiordland','New Zealand','Kiwi','Wet Maritime ','https://resources.thomascook.in/images/holidays/sightSeeing/milford-sound-min.jpg')">Learn More</div>
+</div>
+
+
+<div class="park-card">
+  <span class="country-badge">Namibia</span>
+  <img src="https://resources.thomascook.in/images/holidays/sightSeeing/milford-sound-min.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>🌡 Climate: Hot Desert • ⭐ 4.7</p>
+  <div class="learn-btn" onclick="openModal('Etosha','Namibia','Elephant','Hot Desert','https://resources.thomascook.in/images/holidays/sightSeeing/milford-sound-min.jpg')">Learn More</div>
+</div>
+
+
+</div>
+</div>
+
+
+<div id="modal" class="modal">
+  <div class="modal-box">
+    <div class="close-btn" onclick="closeModal()">×</div>
+    <img id="m-img" class="modal-img">
+    <h2 id="m-title"></h2>
+    <p><b>Country:</b> <span id="m-country"></span></p>
+    <p><b>Climate:</b> <span id="m-climate"></span></p>
+    <p><b>Famous Animal:</b> <span id="m-animal"></span></p>
+    <div class="readMoreBtn" onclick="expandBox()">Read More</div>
+    <p id="extraText"></p>
+  </div>
+</div>
+
+
+
+<script>
+const parkDescriptions = {
+  "Yellowstone":"Yellowstone is the world’s first national park, famous for geysers, hot springs, and wildlife. Its massive volcanic system shapes the land with bubbling thermal features. Bison, wolves, and bears roam freely across valleys. The park’s landscapes change dramatically with the seasons.",
+
+
+  "Serengeti":"Serengeti is home to the legendary Great Migration and Africa’s largest lion population. Endless plains stretch far into the horizon, creating dramatic wildlife scenes. Its ecosystems support predators, grazers, and rich birdlife. The park showcases the pure beauty of African wilderness.",
+   
+  "Banff":"Banff is known for turquoise lakes, snow peaks, and powerful glaciers. The Canadian Rockies tower over lush forests and crystal waters. Wildlife like elk and bears thrive in protected valleys. Its scenery changes from icy winters to warm alpine summers.",
+
+  "Kruger":"Kruger is one of Africa’s greatest wildlife sanctuaries, home to the Big Five. Its savannas, rivers, and woodlands support exceptional biodiversity. Visitors experience close wildlife encounters with lions, elephants, and rhinos. The park blends nature, culture, and conservation.",
+
+  "Kakadu":"Kakadu is a land of wetlands, cliffs, and ancient Aboriginal art. Seasonal floods create dramatic landscapes full of life. Crocodiles, birds, and waterfalls make it a natural treasure. Its cultural history stretches back 65,000 years.",
+
+  "Jiuzhaigou":"Jiuzhaigou is famous for crystal lakes, colorful waters, and snow mountains. Waterfalls flow through forests rich with giant pandas and takins. The valley turns magical in autumn colors. It feels like a fairyland in real life.",
+
+  "Yosemite":"Yosemite’s cliffs, waterfalls, and giant sequoias make it a natural wonder. Granite formations like El Capitan rise dramatically above the valley. Wildlife thrives in forests and meadows. The park is a symbol of American wilderness.",
+
+  "Galápagos":"Galápagos is a living museum of evolution with wildlife found nowhere else. Giant tortoises, marine iguanas, and blue-footed boobies live fearlessly around visitors. Volcanic islands rise from the Pacific, creating surreal scenery. Scientists study evolution here for decades.",
+
+  "Chitwan":"Chitwan is Nepal’s top wildlife sanctuary with rhinos, tigers, and elephants. Its grasslands and forests support rare species and river wildlife. The park reflects the beauty of Terai lowlands. Canoeing and jungle walks bring visitors close to nature.",
+
+  "Swiss":"Switzerland’s oldest park preserves untouched mountain ecosystems. Quiet valleys and rugged cliffs host ibex, chamois, and golden eagles. Strict protection keeps nature completely wild. It’s a paradise for hikers and nature lovers.",
+
+  "Torres del Paine":"Torres del Paine is known for dramatic granite towers, glaciers, and blue lakes. Patagonian winds create a powerful atmosphere. Wildlife like guanacos and pumas roam the valleys. It’s one of the world’s top trekking destinations.",
+
+  "Great Smoky Mountains":"The Smokies are covered in misty blue mountains and ancient forests. It hosts incredible biodiversity, waterfalls, and historic log homes. Wildlife like black bears flourish in the protected wilderness. The area is peaceful and scenic year-round.",
+
+  "Plitvice Lakes":"Plitvice is world-famous for its turquoise lakes connected by waterfalls. Wooden pathways guide visitors over crystal waters. The area is surrounded by lush forests. Its scenery looks like a real-life fantasy world.",
+
+  "Masai Mara":"Masai Mara is known for big cats, wide grasslands, and migration herds. The landscape is perfect for wildlife photography. Maasai culture adds history and tradition to the region. The Mara is Africa’s most iconic safari destination.", 
+
+  "Fiordland":"Fiordland has deep fjords, waterfalls, and dense rainforests. Mountains rise sharply from black waters, creating dramatic scenery. Rain falls almost daily, feeding countless cascades. The region feels ancient and untouched.",
+
+  "Etosha":"Etosha’s giant salt pan glows under the African sun. Animals gather at waterholes, offering incredible sightings. Lions, elephants, and rhinos thrive in this dry landscape. Nights reveal star-filled skies."
+};
+
+function openModal(title,country,animal,climate,img){
+  document.getElementById("m-title").innerHTML = title;
+  document.getElementById("m-country").innerHTML = country;
+  document.getElementById("m-climate").innerHTML = climate;
+  document.getElementById("m-animal").innerHTML = animal;
+  document.getElementById("m-img").src = img;
+
+  const extraText = document.getElementById("extraText");
+  extraText.style.display = "none";
+  extraText.innerText = parkDescriptions[title];
+
+  document.getElementById("modal").classList.add("active");
+}
+
+function closeModal(){
+  document.getElementById("modal").classList.remove("active");
+}
+
+function expandBox(){
+  document.getElementById("extraText").style.display = "block";
+}
+</script>
+
+
+
+</body>
+</html>

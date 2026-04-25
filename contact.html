@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us - National Parks</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+
+:root{
+  --forest-1:#13321a;
+  --forest-2:#234d2b;
+  --glass:rgba(255,255,255,0.08);
+  --white:#fff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+  background:url("https://images.pexels.com/photos/553575/pexels-photo-553575.jpeg") no-repeat center/cover fixed;
+  padding-top:120px;
+}
+
+
+.nav-header{
+  width:100%;
+  position:fixed;
+  top:0;left:0;
+  z-index:99999;
+  padding:18px 0;
+  background:rgba(15,25,15,0.55);
+  backdrop-filter:blur(20px);
+  display:flex;
+  justify-content:center;
+}
+
+.nav-container{
+  width:min(1250px,94%);
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 28px;
+  border-radius:40px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(22px);
+  box-shadow:inset 0 2px 8px rgba(255,255,255,0.05),0 10px 35px rgba(0,0,0,0.55);
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  color:#fff;
+}
+
+.nav-container ul{
+  list-style:none;
+  display:flex;
+  gap:22px;
+}
+
+.nav-container ul li a{
+  text-decoration:none;
+  padding:12px 28px;
+  color:#eaffe1;
+  font-weight:600;
+  font-size:15px;
+  border-radius:40px;
+  background:rgba(255,255,255,0.08);
+  transition:0.3s ease;
+}
+
+.nav-container ul li a:hover{
+  background:rgba(255,255,255,0.18);
+  transform:translateY(-6px) scale(1.1);
+  color:#b6ff9c;
+}
+
+.nav-container ul li a.active{
+  background:#1c5d29;
+  color:#fff;
+}
+
+
+.contact-wrapper{
+  max-width:1100px;
+  margin:40px auto;
+  padding:40px;
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(10px);
+  border-radius:28px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.6);
+}
+
+.contact-title{
+  text-align:center;
+  font-size:42px;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.contact-sub{
+  text-align:center;
+  font-size:17px;
+  opacity:0.8;
+  margin-bottom:40px;
+}
+
+
+.contact-box{
+  display:flex;
+  gap:35px;
+  flex-wrap:wrap;
+}
+
+.form-box, .info-box{
+  flex:1;
+  min-width:300px;
+  background:rgba(255,255,255,0.08);
+  padding:28px;
+  border-radius:22px;
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.2);
+  transition:0.35s ease;
+}
+
+
+.form-box:hover,
+.info-box:hover{
+  transform:translateY(-7px) scale(1.02);
+  box-shadow:0 18px 28px rgba(0,0,0,0.5);
+}
+
+label{
+  font-size:15px;
+  margin-bottom:5px;
+  display:block;
+}
+
+input, textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:18px;
+  border:none;
+  outline:none;
+  border-radius:14px;
+  background:rgba(255,255,255,0.85);
+  color:#222;
+  font-size:15px;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  background:#1c5d29;
+  border:none;
+  font-size:17px;
+  border-radius:16px;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#2c7f41;
+  transform:scale(1.03);
+}
+
+.info-box h3{
+  font-size:28px;
+  margin-bottom:16px;
+}
+
+.info-box p{
+  font-size:16px;
+  margin-bottom:10px;
+  opacity:0.9;
+}
+:root{
+  --forest-1: #13321a;
+  --forest-2: #234d2b;
+  --accent: #b6ff9c;
+  --glass: rgba(255,255,255,0.1);
+  --white: #fff;
+}
+
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+  background:url("https://images.pexels.com/photos/553575/pexels-photo-553575.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500") no-repeat center/cover fixed;
+
+  padding-top:120px; 
+}
+
+
+.nav-header{
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:99999;
+
+  display:flex;
+  justify-content:center;
+
+  padding:18px 0;
+
+  background:rgba(15,25,15,0.55);
+  backdrop-filter:blur(20px);
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.7),
+    0 0 35px rgba(0,0,0,0.4);
+}
+
+.nav-container{
+  width:min(1250px,94%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:12px 28px;
+
+  border-radius:40px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(22px);
+
+  border:none !important;
+  outline:none !important;
+
+  box-shadow:
+    inset 0 2px 8px rgba(255,255,255,0.06),
+    0 10px 35px rgba(0,0,0,0.55);
+
+  transition:0.35s;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  color:#fff;
+  text-shadow:
+    0 2px 6px rgba(0,0,0,0.7),
+    0 0 12px rgba(200,255,200,0.4);
+}
+
+.nav-container ul{
+  list-style:none;
+  display:flex;
+  gap:22px;
+}
+
+.nav-container ul li a{
+  text-decoration:none;
+  padding:12px 28px;
+  color:#eaffe1;
+  font-weight:600;
+  font-size:15px;
+
+  border-radius:40px;
+  position:relative;
+  display:inline-block;
+
+  background:rgba(255,255,255,0.08);
+
+  transition:0.35s ease;
+
+  box-shadow:
+     inset 0 0 8px rgba(255,255,255,0.08),
+     inset 0 -3px 6px rgba(0,0,0,0.28);
+
+  border:none !important;
+}
+
+
+.nav-container ul li a:hover{
+  background:rgba(255,255,255,0.18);
+  color:#b8ff9c;
+
+  transform:translateY(-7px) scale(1.12);
+
+  box-shadow:
+    0 14px 28px rgba(0,0,0,0.6),
+    0 0 22px rgba(150,255,120,0.55),
+    inset 0 0 12px rgba(255,255,255,0.12);
+}
+
+
+.nav-container ul li a.active{
+  background:#1c5d29;
+  color:#fff;
+
+  transform:translateY(-6px) scale(1.1);
+
+  box-shadow:
+    0 16px 32px rgba(0,0,0,0.65),
+    0 0 22px rgba(0,255,120,0.45),
+    inset 0 0 10px rgba(255,255,255,0.15);
+}
+
+
+.nav-container ul li a::after{
+  content:"";
+  position:absolute;
+  bottom:6px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0%;
+  height:3px;
+  background:#b8ff8c;
+  box-shadow:0 0 10px #b8ff8c;
+  transition:0.35s;
+}
+.nav-container ul li a:hover::after{
+  width:75%;
+}
+.social-icons{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.icon{
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+    transition: 0.3s;
+}
+
+.icon:hover{
+    transform: scale(1.12);
+    background: rgba(255,255,255,0.25);
+}
+
+.icon-box{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+}
+
+.contact-info{
+    margin-top: 25px;
+    font-size: 18px;
+    line-height: 38px;
+}
+
+.contact-item{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+}
+
+.contact-item img{
+    width: 22px;
+    height: 22px;
+}
+.contact-item span{
+    color: #fff;
+}
+.footer-box{
+  width: 100%;
+  background: rgba(0,0,0,0.45);   
+  backdrop-filter: blur(8px);     
+  text-align: center;
+  padding: 15px 0;
+  color: #fff;
+  font-size: 16px;
+  margin-top: 40px;
+
+  border-top-left-radius: 25px;
+  border-top-right-radius: 25px;
+
+  box-shadow: 0 -5px 25px rgba(0,0,0,0.6);
+}
+
+</style>
+</head>
+
+<body>
+
+
+<header class="nav-header">
+  <div class="nav-container">
+    <div class="logo">National Parks</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="park.html">Parks</a></li>
+      <li><a href="animals.html">Animals</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="sitemap.html">Site Map</a></li>
+      <li><a href="downloads.html">Downloads</a></li>
+      <li><a class="active" href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+
+
+<div class="contact-wrapper">
+
+  <h2 class="contact-title">Contact Us</h2>
+  <p class="contact-sub">Have questions? We're here to help you explore nature better.</p>
+
+  <div class="contact-box">
+
+
+    <div class="form-box">
+      <label>Your Name</label>
+      <input type="text" placeholder="Enter your name">
+
+      <label>Your Email</label>
+      <input type="email" placeholder="Enter your email">
+
+      <label>Your Message</label>
+      <textarea rows="6" placeholder="Write your message..."></textarea>
+
+      <button>Send Message</button>
+    </div>
+
+  <div class="contact-info">
+
+    <div class="contact-item">
+        <img src="https://img.icons8.com/emoji/48/red-circle-emoji.png">
+        <span>Address: National Park HQ, Earth</span>
+    </div>
+
+
+    <div class="contact-item">
+        <img src="https://img.icons8.com/color/48/phone.png">
+        <span>Phone: +92 3211 2389887</span>
+    </div>
+
+
+    <div class="contact-item">
+        <img src="https://img.icons8.com/color/48/new-post.png">
+        <span>Email: support@nationalparks.com</span>
+    </div>
+
+
+    <div class="contact-item">
+        <img src="https://img.icons8.com/color/48/internet.png">
+        <span>Website: www.nationalparks.com</span>
+    </div>
+
+
+    <div class="contact-item">
+        <img src="https://img.icons8.com/color/48/instagram-new.png">
+        <span>Instagram: @nationalpark_569</span>
+    </div>
+
+ 
+    <div class="contact-item">
+        <img src="https://img.icons8.com/color/48/facebook-new.png">
+        <span>Facebook: @nationalpark_84_</span>
+    </div>
+
+
+    <div class="contact-item">
+        <img src="https://img.icons8.com/color/48/tiktok.png">
+        <span>TikTok: @nationalpark__054</span>
+    </div>
+
+
+    <div class="contact-item">
+        <img src="https://img.icons8.com/ios-filled/50/1DA1F2/twitter.png">
+        <span>Twitter: @national_park_09</span>
+    </div>
+
+</div>
+</div>
+
+
+
+<div style="margin-top:40px; border-radius:22px; overflow:hidden; box-shadow:0 15px 30px rgba(0,0,0,0.6);">
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30780.245210932875!2d-110.621016!3d44.428045!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5351ff1628c8b4b3%3A0xc3b42b3d29d8ef5d!2sYellowstone%20National%20Park!5e0!3m2!1sen!2sus!4v1699543210000!5m2!1sen!2sus" 
+    width="100%" 
+    height="400" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+
+
+</body>
+</html>

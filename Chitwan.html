@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chitwan National Park</title>
+
+ 
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Poppins', sans-serif; background:#111; color:#fff; }
+
+   
+    .nav-header{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:999999;
+      display:flex;
+      justify-content:center;
+      padding:18px 0;
+      background:rgba(20,20,35,0.55);
+      backdrop-filter:blur(25px);
+      box-shadow:0 20px 45px rgba(0,0,0,0.8), inset 0 0 15px rgba(255,255,255,0.04);
+      transition:0.35s ease;
+    }
+
+
+    .nav-header.shrink {
+      padding:8px 0;
+      background:rgba(20,20,35,0.75);
+      backdrop-filter:blur(30px);
+    }
+
+    .nav-container{
+      width:min(1250px,94%);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 30px;
+      border-radius:40px;
+      background:rgba(255,255,255,0.07);
+      backdrop-filter:blur(25px);
+      border:1px solid rgba(255,255,255,0.15);
+      box-shadow:inset 0 2px 10px rgba(255,255,255,0.1), inset 0 -3px 8px rgba(0,0,0,0.45), 0 18px 35px rgba(0,0,0,0.6);
+      transition:0.35s ease;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      letter-spacing:1px;
+      color:#fff;
+      text-shadow:0 3px 10px rgba(0,0,0,0.8),0 0 15px rgba(150,255,200,0.45);
+      transition:0.3s;
+    }
+
+
+    .nav-container ul{
+      list-style:none;
+      display:flex;
+      gap:25px;
+    }
+
+    .nav-container ul li a{
+      text-decoration:none;
+      padding:12px 28px;
+      font-size:15px;
+      font-weight:600;
+      color:#e4ffe7;
+      background:rgba(255,255,255,0.05);
+      border-radius:40px;
+      position:relative;
+      overflow:hidden;
+      transition:0.35s ease;
+      box-shadow:inset 0 0 10px rgba(255,255,255,0.1), inset 0 -4px 6px rgba(0,0,0,0.4);
+    }
+
+
+    .nav-container ul li a::after{
+      content:"";
+      position:absolute;
+      bottom:7px;
+      left:50%;
+      transform:translateX(-50%);
+      width:0%;
+      height:3px;
+      background:#9affb0;
+      transition:0.35s;
+      box-shadow:0 0 15px #9affb0;
+    }
+    .nav-container ul li a:hover::after{
+      width:85%;
+    }
+
+  
+    .nav-container ul li a:hover{
+      background:rgba(255,255,255,0.18);
+      color:#c0ffc5;
+      transform:translateY(-6px) scale(1.12);
+      box-shadow:0 18px 35px rgba(0,0,0,0.6),0 0 25px rgba(120,255,120,0.5),inset 0 0 15px rgba(255,255,255,0.15);
+    }
+
+   
+    .nav-container ul li a.active{
+      background:#0f5132;
+      color:#fff;
+      transform:translateY(-6px) scale(1.12);
+      box-shadow:0 18px 35px rgba(0,0,0,0.6), 0 0 25px rgba(0,255,120,0.45), inset 0 0 18px rgba(255,255,255,0.18);
+    }
+    .nav-container ul li a.active::after{ width:70%; }
+
+
+    header.page-header {
+      margin-top:150px;
+      text-align: center;
+      padding: 40px 20px;
+      background: #2e3b55;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+    }
+    header.page-header h1 {
+      font-family:'Montserrat', sans-serif;
+      font-size:48px;
+      margin-bottom:10px;
+    }
+    header.page-header p {
+      font-size:22px;
+      color:#ddd;
+    }
+
+    .container { max-width:1200px; margin:30px auto; padding:0 20px; }
+
+ 
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:25px;
+      justify-items:center;
+      margin-bottom:40px;
+    }
+
+    .card {
+      background:#222;
+      border-radius:20px;
+      overflow:hidden;
+      width:280px;
+      height:200px;
+      transition:transform .4s, box-shadow .4s;
+      transform-style:preserve-3d;
+      cursor:pointer;
+    }
+
+    .card img {
+      width:100%;
+      height:150px;
+      object-fit:cover;
+      border-radius:20px 20px 0 0;
+      transition:transform .4s;
+    }
+
+    .card-caption {
+      padding:10px;
+      text-align:center;
+      font-size:16px;
+      font-weight:600;
+    }
+
+    .card:hover {
+      transform:rotateY(8deg) rotateX(4deg) scale(1.05);
+      box-shadow:0 20px 40px rgba(0,0,0,0.7);
+    }
+    .card:hover img {
+      transform:scale(1.1);
+    }
+
+  
+    .map {
+      width:100%;
+      height:500px;
+      border-radius:20px;
+      overflow:hidden;
+      margin-bottom:40px;
+    }
+
+   
+    .modal{
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background:rgba(0,0,0,0.85);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      visibility:hidden;
+      opacity:0;
+      transition:0.3s;
+      z-index:9999999;
+    }
+    .modal.active{ visibility:visible; opacity:1; }
+
+    .modal-content{
+      background:#2e3b55;
+      padding:30px;
+      border-radius:20px;
+      width:90%; max-width:500px;
+      text-align:center;
+      position:relative;
+      color:#fff;
+      animation:popUp .4s ease;
+    }
+    @keyframes popUp{
+      0%{ transform:scale(0.4); opacity:0; }
+      100%{ transform:scale(1); opacity:1; }
+    }
+
+    .close-modal{
+      position:absolute;
+      top:15px; right:20px;
+      font-size:26px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+.vip-box {
+  width: 70%;
+  margin: 60px auto;
+  padding: 30px;
+
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 22px;
+  backdrop-filter: blur(12px);
+
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    5px 5px 15px rgba(0, 0, 0, 0.8),
+    -5px -5px 15px rgba(255, 255, 255, 0.05),
+    inset 0 0 18px rgba(255, 255, 255, 0.03);
+
+  transition: 0.35s ease;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+
+.vip-line {
+  font-size: 20px;
+  margin: 12px 0;
+  opacity: 0.35;
+  transition: 0.35s ease;
+  color: #fff;
+}
+
+
+.vip-box:hover .vip-line {
+  opacity: 0.25;
+}
+
+.vip-line:hover {
+  opacity: 1 !important;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px rgba(255,255,255,0.3);
+}
+:root{
+  --forest-1: #13321a;
+  --forest-2: #234d2b;
+  --accent: #b6ff9c;
+  --glass: rgba(255,255,255,0.1);
+  --white: #fff;
+}
+
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+
+  padding-top:120px; 
+}
+
+
+.nav-header{
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:99999;
+
+  display:flex;
+  justify-content:center;
+
+  padding:18px 0;
+
+  background:rgba(15,25,15,0.55);
+  backdrop-filter:blur(20px);
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.7),
+    0 0 35px rgba(0,0,0,0.4);
+}
+
+.nav-container{
+  width:min(1250px,94%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:12px 28px;
+
+  border-radius:40px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(22px);
+
+  border:none !important;
+  outline:none !important;
+
+  box-shadow:
+    inset 0 2px 8px rgba(255,255,255,0.06),
+    0 10px 35px rgba(0,0,0,0.55);
+
+  transition:0.35s;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  color:#fff;
+  text-shadow:
+    0 2px 6px rgba(0,0,0,0.7),
+    0 0 12px rgba(200,255,200,0.4);
+}
+
+.nav-container ul{
+  list-style:none;
+  display:flex;
+  gap:22px;
+}
+
+.nav-container ul li a{
+  text-decoration:none;
+  padding:12px 28px;
+  color:#eaffe1;
+  font-weight:600;
+  font-size:15px;
+
+  border-radius:40px;
+  position:relative;
+  display:inline-block;
+
+  background:rgba(255,255,255,0.08);
+
+  transition:0.35s ease;
+
+  box-shadow:
+     inset 0 0 8px rgba(255,255,255,0.08),
+     inset 0 -3px 6px rgba(0,0,0,0.28);
+
+  border:none !important;
+}
+
+
+.nav-container ul li a:hover{
+  background:rgba(255,255,255,0.18);
+  color:#b8ff9c;
+
+  transform:translateY(-7px) scale(1.12);
+
+  box-shadow:
+    0 14px 28px rgba(0,0,0,0.6),
+    0 0 22px rgba(150,255,120,0.55),
+    inset 0 0 12px rgba(255,255,255,0.12);
+}
+
+
+.nav-container ul li a.active{
+  background:#1c5d29;
+  color:#fff;
+
+  transform:translateY(-6px) scale(1.1);
+
+  box-shadow:
+    0 16px 32px rgba(0,0,0,0.65),
+    0 0 22px rgba(0,255,120,0.45),
+    inset 0 0 10px rgba(255,255,255,0.15);
+}
+
+
+.nav-container ul li a::after{
+  content:"";
+  position:absolute;
+  bottom:6px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0%;
+  height:3px;
+  background:#b8ff8c;
+  box-shadow:0 0 10px #b8ff8c;
+  transition:0.35s;
+}
+.nav-container ul li a:hover::after{
+  width:75%;
+}
+  </style>
+</head>
+<body>
+
+<header class="nav-header">
+  <div class="nav-container">
+    
+    <div class="logo">National Parks</div>
+
+    <ul>
+    <li><a class="active" href="index.html">Home</a></li>
+<li><a href="park.html">Parks</a></li>
+
+
+      <li><a href="animals.html">Animals</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="sitemap.html">Site Map</a></li>
+      <li><a href="downloads.html">Downloads</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+
+<header class="page-header">
+  <h1>Chitwan National Park</h1>
+  <p>Nepal</p>
+</header>
+
+<div class="vip-box">
+  <div class="vip-line">1. Chitwan National Park was designated a UNESCO World Heritage Site in 1984 due to its outstanding natural beauty and ecological significance. It's one of the first protected areas in Nepal and plays a vital role in global conservation efforts.</div>
+  <div class="vip-line">2. Chitwan National Park is located in the subtropical lowlands of Nepal, in the Terai region, along the southern border of Nepal. It covers an area of about 932 square kilometers.</div>
+  <div class="vip-line">3. The park is home to a rich diversity of wildlife and is one of Nepal's most important conservation areas. It supports over 700 species of wildlife, including mammals, birds, reptiles, and amphibians.</div>
+  <div class="vip-line">4. Chitwan is famous for being a sanctuary for endangered species, such as the Bengal Tiger (Panthera tigris tigris), One-Horned Rhinoceros (Rhinoceros unicornis), and Gharial Crocodile (Gavialis gangeticus). It plays a crucial role in the protection and conservation of these species.</div>
+  <div class="vip-line">5. The park offers a variety of safari experiences, including jeep safaris, elephant safaris, and canoe rides along the Rapti River. Tourists can spot wildlife such as rhinos, tigers, wild elephants, and crocodiles in their natural habitat.</div>
+  <div class="vip-line">6. In addition to its natural wonders, the park is near the Tharu villages, whose people have unique cultures and traditions. Visitors can explore the lifestyle of the Tharu people, enjoy their traditional dances, and learn about their history and practices.</div>
+  <div class="vip-line">7.Chitwan is a paradise for birdwatchers. The park is home to over 540 species of birds, including rare species like the Sarus Crane and Indian Peafowl. The wetland areas around the park are perfect for observing migratory and resident bird species.</div>
+  <div class="vip-line">8. Chitwan National Park has been at the forefront of conservation initiatives in Nepal. The park's success in protecting rhinos and tigers has helped raise awareness for wildlife conservation globally. Ecotourism is promoted to provide sustainable income for local communities while protecting the park's biodiversity.</div>
+</div>
+
+<div class="container">
+
+
+  <div class="gallery">
+
+    <div class="card" data-title="Bengal Tiger" data-desc="The Bengal tiger is the top predator of Chitwan. It lives in dense forests and tall grasslands, hunting deer and wild boar. Tigers are solitary and are most active at night. Chitwan is one of the best places in Asia to see this endangered big cat.">
+      <img src="https://www.newagebd.com/files/records/news/202112/156652_143.jpg">
+      <div class="card-caption">Bengal Tiger</div>
+    </div>
+
+    <div class="card" data-title="Asian Elephant" data-desc="Chitwan has both wild and domesticated elephants. Wild elephants move in small groups along riverine forests. They are intelligent, social, and capable of traveling long distances in search of food.">
+      <img src="https://media.istockphoto.com/id/608582374/photo/elephant-mother-with-calf.jpg?s=612x612&w=0&k=20&c=WcFc_iZsn_mAaoB0k1zaYnQKh4w1av60sBG0PLg6LuA=">
+      <div class="card-caption">Asian Elephant</div>
+    </div>
+
+    <div class="card" data-title="Gharial Crocodile" data-desc="A rare crocodile species with a long, thin snout designed for catching fish. Gharials live only in a few rivers in South Asia, and Chitwan is one of their last strongholds.">
+      <img src="https://eco-business.imgix.net/ebmedia/fileuploads/19500220643_2af2fe9100_4k.jpg?fit=crop&h=960&ixlib=django-1.2.0&w=1440">
+      <div class="card-caption">Gharial Crocodile</div>
+    </div>
+
+    <div class="card" data-title="Marsh Mugger Crocodile" data-desc="Heavier and more aggressive than the gharial. Marsh muggers live in rivers, ponds, and marshes and can prey on animals that come to drink water.">
+      <img src="https://imgs.mongabay.com/wp-content/uploads/sites/20/2022/09/23071518/mugger-crocodile-chitwan-nepal-4.jpg">
+      <div class="card-caption">Marsh Mugger Crocodile</div>
+    </div>
+
+    <div class="card" data-title="Hog Deer" data-desc="A low-built deer species that runs with its head down, giving it a “hog-like” appearance. Common in grasslands.">
+      <img src="https://www.zoodelahautetouche.fr/sites/hautetouche/files/thumbnails/image/cerf_cochon_c_mnhn_-_f-g_grandin_.jpg">
+      <div class="card-caption">Hog Deer</div>
+    </div>
+
+    <div class="card" data-title="Wild Boar" data-desc="Strong and aggressive, wild boars dig for roots and tubers. They are common prey for tigers and leopards.">
+      <img src="https://t4.ftcdn.net/jpg/01/96/73/33/360_F_196733358_lh68FKcttZ3yh3xFiPD2rJaA59A1StU3.jpg">
+      <div class="card-caption">Wild Boar</div>
+    </div>
+
+    <div class="card" data-title="Rhesus Monkey" data-desc="A playful and intelligent monkey species seen near villages and forests. They live in groups and are very social.">
+      <img src="https://img.artpal.com/6977/33-22-7-20-18-14-7m.jpg">
+      <div class="card-caption">Rhesus Monkey</div>
+    </div>
+
+    <div class="card" data-title="King Cobra" data-desc="The world’s longest venomous snake. King cobras prefer dense forests and primarily eat other snakes. Though dangerous, they avoid humans.">
+      <img src="https://www.naturesafariindia.com/wp-content/uploads/2023/10/King-cobra-in-Kaziranga-national-park-india-930x620.jpg">
+      <div class="card-caption">King Cobra</div>
+    </div>
+
+  </div>
+
+<div class="map">
+  <iframe width="100%" height="100%" 
+    src="https://maps.google.com/maps?q=27.50000,84.33333&hl=en&z=12&output=embed"
+    frameborder="0" style="border:0;" allowfullscreen>
+  </iframe>
+</div>
+
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <h2 id="modal-title"></h2>
+    <p id="modal-desc"></p>
+  </div>
+</div>
+
+<script>
+
+
+  const navLinks = document.querySelectorAll('.nav-container ul li a');
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', function () {
+
+      navLinks.forEach(a => a.classList.remove('active'));
+      this.classList.add('active');
+
+    });
+  });
+
+
+  const cards = document.querySelectorAll('.card');
+  const modal = document.getElementById('modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalDesc = document.getElementById('modal-desc');
+  const closeModal = document.querySelector('.close-modal');
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      modalTitle.textContent = card.dataset.title;
+      modalDesc.textContent = card.dataset.desc;
+      modal.classList.add('active');
+    });
+  });
+
+  closeModal.onclick = () => modal.classList.remove('active');
+  window.onclick = e => { if(e.target === modal) modal.classList.remove('active'); };
+
+
+
+  const navbar = document.getElementById("navbar");
+  let lastScroll = 0;
+
+  window.addEventListener("scroll", () => {
+    let current = window.scrollY;
+
+    if(current > lastScroll){
+      navbar.classList.add("shrink");
+    } else {
+      navbar.classList.remove("shrink");
+    }
+
+    lastScroll = current;
+  });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galápagos National Park</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+  
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Poppins', sans-serif; background:#111; color:#fff; }
+
+  
+    .nav-header{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:999999;
+      display:flex;
+      justify-content:center;
+      padding:18px 0;
+      background:rgba(20,20,35,0.55);
+      backdrop-filter:blur(25px);
+      box-shadow:0 20px 45px rgba(0,0,0,0.8), inset 0 0 15px rgba(255,255,255,0.04);
+      transition:0.35s ease;
+    }
+
+    
+    .nav-header.shrink {
+      padding:8px 0;
+      background:rgba(20,20,35,0.75);
+      backdrop-filter:blur(30px);
+    }
+
+    .nav-container{
+      width:min(1250px,94%);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 30px;
+      border-radius:40px;
+      background:rgba(255,255,255,0.07);
+      backdrop-filter:blur(25px);
+      border:1px solid rgba(255,255,255,0.15);
+      box-shadow:inset 0 2px 10px rgba(255,255,255,0.1), inset 0 -3px 8px rgba(0,0,0,0.45), 0 18px 35px rgba(0,0,0,0.6);
+      transition:0.35s ease;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      letter-spacing:1px;
+      color:#fff;
+      text-shadow:0 3px 10px rgba(0,0,0,0.8),0 0 15px rgba(150,255,200,0.45);
+      transition:0.3s;
+    }
+
+
+    .nav-container ul{
+      list-style:none;
+      display:flex;
+      gap:25px;
+    }
+
+    .nav-container ul li a{
+      text-decoration:none;
+      padding:12px 28px;
+      font-size:15px;
+      font-weight:600;
+      color:#e4ffe7;
+      background:rgba(255,255,255,0.05);
+      border-radius:40px;
+      position:relative;
+      overflow:hidden;
+      transition:0.35s ease;
+      box-shadow:inset 0 0 10px rgba(255,255,255,0.1), inset 0 -4px 6px rgba(0,0,0,0.4);
+    }
+
+
+    .nav-container ul li a::after{
+      content:"";
+      position:absolute;
+      bottom:7px;
+      left:50%;
+      transform:translateX(-50%);
+      width:0%;
+      height:3px;
+      background:#9affb0;
+      transition:0.35s;
+      box-shadow:0 0 15px #9affb0;
+    }
+    .nav-container ul li a:hover::after{
+      width:85%;
+    }
+
+    .nav-container ul li a:hover{
+      background:rgba(255,255,255,0.18);
+      color:#c0ffc5;
+      transform:translateY(-6px) scale(1.12);
+      box-shadow:0 18px 35px rgba(0,0,0,0.6),0 0 25px rgba(120,255,120,0.5),inset 0 0 15px rgba(255,255,255,0.15);
+    }
+
+    .nav-container ul li a.active{
+      background:#0f5132;
+      color:#fff;
+      transform:translateY(-6px) scale(1.12);
+      box-shadow:0 18px 35px rgba(0,0,0,0.6), 0 0 25px rgba(0,255,120,0.45), inset 0 0 18px rgba(255,255,255,0.18);
+    }
+    .nav-container ul li a.active::after{ width:70%; }
+
+   
+    header.page-header {
+      margin-top:150px;
+      text-align: center;
+      padding: 40px 20px;
+      background: #2e3b55;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+    }
+    header.page-header h1 {
+      font-family:'Montserrat', sans-serif;
+      font-size:48px;
+      margin-bottom:10px;
+    }
+    header.page-header p {
+      font-size:22px;
+      color:#ddd;
+    }
+
+    .container { max-width:1200px; margin:30px auto; padding:0 20px; }
+
+ 
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:25px;
+      justify-items:center;
+      margin-bottom:40px;
+    }
+
+    .card {
+      background:#222;
+      border-radius:20px;
+      overflow:hidden;
+      width:280px;
+      height:200px;
+      transition:transform .4s, box-shadow .4s;
+      transform-style:preserve-3d;
+      cursor:pointer;
+    }
+
+    .card img {
+      width:100%;
+      height:150px;
+      object-fit:cover;
+      border-radius:20px 20px 0 0;
+      transition:transform .4s;
+    }
+
+    .card-caption {
+      padding:10px;
+      text-align:center;
+      font-size:16px;
+      font-weight:600;
+    }
+
+    .card:hover {
+      transform:rotateY(8deg) rotateX(4deg) scale(1.05);
+      box-shadow:0 20px 40px rgba(0,0,0,0.7);
+    }
+    .card:hover img {
+      transform:scale(1.1);
+    }
+
+ 
+    .map {
+      width:100%;
+      height:500px;
+      border-radius:20px;
+      overflow:hidden;
+      margin-bottom:40px;
+    }
+
+
+    .modal{
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background:rgba(0,0,0,0.85);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      visibility:hidden;
+      opacity:0;
+      transition:0.3s;
+      z-index:9999999;
+    }
+    .modal.active{ visibility:visible; opacity:1; }
+
+    .modal-content{
+      background:#2e3b55;
+      padding:30px;
+      border-radius:20px;
+      width:90%; max-width:500px;
+      text-align:center;
+      position:relative;
+      color:#fff;
+      animation:popUp .4s ease;
+    }
+    @keyframes popUp{
+      0%{ transform:scale(0.4); opacity:0; }
+      100%{ transform:scale(1); opacity:1; }
+    }
+
+    .close-modal{
+      position:absolute;
+      top:15px; right:20px;
+      font-size:26px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+.vip-box {
+  width: 70%;
+  margin: 60px auto;
+  padding: 30px;
+
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 22px;
+  backdrop-filter: blur(12px);
+
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    5px 5px 15px rgba(0, 0, 0, 0.8),
+    -5px -5px 15px rgba(255, 255, 255, 0.05),
+    inset 0 0 18px rgba(255, 255, 255, 0.03);
+
+  transition: 0.35s ease;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+
+.vip-line {
+  font-size: 20px;
+  margin: 12px 0;
+  opacity: 0.35;
+  transition: 0.35s ease;
+  color: #fff;
+}
+
+.vip-box:hover .vip-line {
+  opacity: 0.25;
+}
+
+.vip-line:hover {
+  opacity: 1 !important;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px rgba(255,255,255,0.3);
+}
+:root{
+  --forest-1: #13321a;
+  --forest-2: #234d2b;
+  --accent: #b6ff9c;
+  --glass: rgba(255,255,255,0.1);
+  --white: #fff;
+}
+
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+
+  padding-top:120px; 
+}
+
+
+.nav-header{
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:99999;
+
+  display:flex;
+  justify-content:center;
+
+  padding:18px 0;
+
+  background:rgba(15,25,15,0.55);
+  backdrop-filter:blur(20px);
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.7),
+    0 0 35px rgba(0,0,0,0.4);
+}
+
+.nav-container{
+  width:min(1250px,94%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:12px 28px;
+
+  border-radius:40px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(22px);
+
+  border:none !important;
+  outline:none !important;
+
+  box-shadow:
+    inset 0 2px 8px rgba(255,255,255,0.06),
+    0 10px 35px rgba(0,0,0,0.55);
+
+  transition:0.35s;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  color:#fff;
+  text-shadow:
+    0 2px 6px rgba(0,0,0,0.7),
+    0 0 12px rgba(200,255,200,0.4);
+}
+
+.nav-container ul{
+  list-style:none;
+  display:flex;
+  gap:22px;
+}
+
+.nav-container ul li a{
+  text-decoration:none;
+  padding:12px 28px;
+  color:#eaffe1;
+  font-weight:600;
+  font-size:15px;
+
+  border-radius:40px;
+  position:relative;
+  display:inline-block;
+
+  background:rgba(255,255,255,0.08);
+
+  transition:0.35s ease;
+
+  box-shadow:
+     inset 0 0 8px rgba(255,255,255,0.08),
+     inset 0 -3px 6px rgba(0,0,0,0.28);
+
+  border:none !important;
+}
+
+
+.nav-container ul li a:hover{
+  background:rgba(255,255,255,0.18);
+  color:#b8ff9c;
+
+  transform:translateY(-7px) scale(1.12);
+
+  box-shadow:
+    0 14px 28px rgba(0,0,0,0.6),
+    0 0 22px rgba(150,255,120,0.55),
+    inset 0 0 12px rgba(255,255,255,0.12);
+}
+
+
+.nav-container ul li a.active{
+  background:#1c5d29;
+  color:#fff;
+
+  transform:translateY(-6px) scale(1.1);
+
+  box-shadow:
+    0 16px 32px rgba(0,0,0,0.65),
+    0 0 22px rgba(0,255,120,0.45),
+    inset 0 0 10px rgba(255,255,255,0.15);
+}
+
+
+.nav-container ul li a::after{
+  content:"";
+  position:absolute;
+  bottom:6px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0%;
+  height:3px;
+  background:#b8ff8c;
+  box-shadow:0 0 10px #b8ff8c;
+  transition:0.35s;
+}
+.nav-container ul li a:hover::after{
+  width:75%;
+}
+  </style>
+</head>
+<body>
+
+
+<header class="nav-header">
+  <div class="nav-container">
+    
+    <div class="logo">National Parks</div>
+
+    <ul>
+    <li><a class="active" href="index.html">Home</a></li>
+<li><a href="park.html">Parks</a></li>
+
+
+      <li><a href="animals.html">Animals</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="sitemap.html">Site Map</a></li>
+      <li><a href="downloads.html">Downloads</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+
+<header class="page-header">
+  <h1>Galápagos National Park</h1>
+  <p>Ecuador</p>
+</header>
+
+<div class="vip-box">
+  <div class="vip-line">1. Galápagos National Park was one of the very first natural sites in the world to be declared a UNESCO World Heritage Site because of its unique wildlife and geology.</div>
+  <div class="vip-line">2. Many animals found here exist nowhere else on Earth, including the Galápagos Giant Tortoise, Marine Iguana, Blue-Footed Booby, and Darwin’s Finches.</div>
+  <div class="vip-line">3. Darwin studied the animals of the Galápagos Islands in 1835, and these observations helped create the Theory of Natural Selection.</div>
+  <div class="vip-line">4.The park protects about 97% of the islands, making it one of the most strictly preserved natural areas on the planet.</div>
+  <div class="vip-line">5. The islands are formed from volcanic activity, featuring lava fields, craters, black-sand beaches, and active volcanoes — a living geology lab.</div>
+  <div class="vip-line">6.Surrounding waters are among the richest marine ecosystems on Earth, home to sharks, sea lions, rays, sea turtles, and unique fish species.</div>
+  <div class="vip-line">7. Galápagos is the only place in the world where iguanas swim in the ocean — a species that evolved specifically for this environment.</div>
+  <div class="vip-line">8. To protect nature, tourism is limited and controlled: no touching animals, no feeding, no removing natural items, and guided tours are required in many areas.</div>
+</div>
+
+<div class="container">
+
+
+  <div class="gallery">
+
+    <div class="card" data-title="Marine Iguana" data-desc="The world’s only ocean-swimming lizard, feeding on underwater algae. Its dark body helps it warm quickly after cold dives.">
+      <img src="https://gogalapagos.com/hubfs/_Website%20-%20GoGalapagos/Animals/Marine%20Iguana/hero%20banner%20sea%20marine%20iguana.webp">
+      <div class="card-caption">Marine Iguana</div>
+    </div>
+
+    <div class="card" data-title="Blue-Footed Booby" data-desc="A famous bird known for bright blue feet and a funny mating dance. It dives sharply into the ocean to catch fish.">
+      <img src="https://images.newscientist.com/wp-content/uploads/2014/05/dn25505-1_800.jpg">
+      <div class="card-caption">Blue-Footed Booby</div>
+    </div>
+
+    <div class="card" data-title="Galápagos Sea Lion" data-desc="Playful and curious animals often seen relaxing on beaches. Excellent swimmers and very social in groups.">
+      <img src="https://www.quasarex.com/wp-content/uploads/2021/03/sea-lions-galapagos-islands.jpg">
+      <div class="card-caption">Galápagos Sea Lion</div>
+    </div>
+
+    <div class="card" data-title="Galápagos Penguin" data-desc="The only penguin species living near the equator. Small, fast swimmers adapted to warm tropical climates.">
+      <img src="https://galapagosconservation.org.uk/wp-content/uploads/2023/02/Galapagos-penguins-%C2%A9-Bill-Hale-scaled.jpg">
+      <div class="card-caption">Galápagos Penguin</div>
+    </div>
+
+    <div class="card" data-title="Darwin’s Finches" data-desc="Small birds with different beak shapes that helped Darwin understand evolution. Each species has its own diet style.">
+      <img src="https://stories.tamu.edu/wp-content/uploads/sites/4/2017/12/darwins-finch.jpg">
+      <div class="card-caption">Darwin’s Finches</div>
+    </div>
+
+    <div class="card" data-title="Flightless Cormorant" data-desc="A rare bird that can’t fly but is a strong underwater hunter. Its small wings evolved for swimming instead of flying.">
+              <img src="https://critter.science/wp-content/uploads/2023/01/fc1a-1180x520.jpg">
+
+      <div class="card-caption">Flightless Cormorant</div>
+    </div>
+
+    <div class="card" data-title="Waved Albatross" data-desc="A long-distance flying bird known for its beautiful mating dance. Breeds mainly on Española Island.">
+      <img src="https://media.venturatravel.org/unsafe/800x600/smart/filters:quality(75):format(webp)/gal/animal/Waved_Albatross_3_of_5_.jpg">
+      <div class="card-caption">Waved Albatross</div>
+    </div>
+
+    <div class="card" data-title="Short-Eared Owl" data-desc="A day-hunting owl specially adapted to the islands. Silent and sharp-eyed, it hunts small birds and rodents.">
+      <img src="https://cdn.download.ams.birds.cornell.edu/api/v1/asset/404329651/1200">
+      <div class="card-caption">Short-Eared Owl</div>
+    </div>
+
+  </div>
+
+<div class="map">
+  <iframe width="100%" height="100%"
+    src="https://maps.google.com/maps?q=-8.032152,112.939081&hl=en&z=11&output=embed"
+    frameborder="0" style="border:0;" allowfullscreen>
+  </iframe>
+</div>
+
+
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <h2 id="modal-title"></h2>
+    <p id="modal-desc"></p>
+  </div>
+</div>
+
+<script>
+
+
+  const navLinks = document.querySelectorAll('.nav-container ul li a');
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', function () {
+
+      navLinks.forEach(a => a.classList.remove('active'));
+      this.classList.add('active');
+
+    });
+  });
+
+  const cards = document.querySelectorAll('.card');
+  const modal = document.getElementById('modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalDesc = document.getElementById('modal-desc');
+  const closeModal = document.querySelector('.close-modal');
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      modalTitle.textContent = card.dataset.title;
+      modalDesc.textContent = card.dataset.desc;
+      modal.classList.add('active');
+    });
+  });
+
+  closeModal.onclick = () => modal.classList.remove('active');
+  window.onclick = e => { if(e.target === modal) modal.classList.remove('active'); };
+
+  const navbar = document.getElementById("navbar");
+  let lastScroll = 0;
+
+  window.addEventListener("scroll", () => {
+    let current = window.scrollY;
+
+    if(current > lastScroll){
+      navbar.classList.add("shrink");
+    } else {
+      navbar.classList.remove("shrink");
+    }
+
+    lastScroll = current;
+  });
+
+</script>
+
+</body>
+</html>

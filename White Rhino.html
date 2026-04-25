@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>White Rhino</title>
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Poppins', sans-serif; background:#111; color:#fff; }
+
+
+    .nav-header{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:999999;
+      display:flex;
+      justify-content:center;
+      padding:18px 0;
+      background:rgba(20,20,35,0.55);
+      backdrop-filter:blur(25px);
+      box-shadow:0 20px 45px rgba(0,0,0,0.8), inset 0 0 15px rgba(255,255,255,0.04);
+      transition:0.35s ease;
+    }
+
+
+    .nav-header.shrink {
+      padding:8px 0;
+      background:rgba(20,20,35,0.75);
+      backdrop-filter:blur(30px);
+    }
+
+    .nav-container{
+      width:min(1250px,94%);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 30px;
+      border-radius:40px;
+      background:rgba(255,255,255,0.07);
+      backdrop-filter:blur(25px);
+      border:1px solid rgba(255,255,255,0.15);
+      box-shadow:inset 0 2px 10px rgba(255,255,255,0.1), inset 0 -3px 8px rgba(0,0,0,0.45), 0 18px 35px rgba(0,0,0,0.6);
+      transition:0.35s ease;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      letter-spacing:1px;
+      color:#fff;
+      text-shadow:0 3px 10px rgba(0,0,0,0.8),0 0 15px rgba(150,255,200,0.45);
+      transition:0.3s;
+    }
+
+
+    .nav-container ul{
+      list-style:none;
+      display:flex;
+      gap:25px;
+    }
+
+    .nav-container ul li a{
+      text-decoration:none;
+      padding:12px 28px;
+      font-size:15px;
+      font-weight:600;
+      color:#e4ffe7;
+      background:rgba(255,255,255,0.05);
+      border-radius:40px;
+      position:relative;
+      overflow:hidden;
+      transition:0.35s ease;
+      box-shadow:inset 0 0 10px rgba(255,255,255,0.1), inset 0 -4px 6px rgba(0,0,0,0.4);
+    }
+
+    .nav-container ul li a::after{
+      content:"";
+      position:absolute;
+      bottom:7px;
+      left:50%;
+      transform:translateX(-50%);
+      width:0%;
+      height:3px;
+      background:#9affb0;
+      transition:0.35s;
+      box-shadow:0 0 15px #9affb0;
+    }
+    .nav-container ul li a:hover::after{
+      width:85%;
+    }
+
+    .nav-container ul li a:hover{
+      background:rgba(255,255,255,0.18);
+      color:#c0ffc5;
+      transform:translateY(-6px) scale(1.12);
+      box-shadow:0 18px 35px rgba(0,0,0,0.6),0 0 25px rgba(120,255,120,0.5),inset 0 0 15px rgba(255,255,255,0.15);
+    }
+
+    .nav-container ul li a.active{
+      background:#0f5132;
+      color:#fff;
+      transform:translateY(-6px) scale(1.12);
+      box-shadow:0 18px 35px rgba(0,0,0,0.6), 0 0 25px rgba(0,255,120,0.45), inset 0 0 18px rgba(255,255,255,0.18);
+    }
+    .nav-container ul li a.active::after{ width:70%; }
+
+    header.page-header {
+      margin-top:150px;
+      text-align: center;
+      padding: 40px 20px;
+      background: #2e3b55;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+    }
+    header.page-header h1 {
+      font-family:'Montserrat', sans-serif;
+      font-size:48px;
+      margin-bottom:10px;
+    }
+    header.page-header p {
+      font-size:22px;
+      color:#ddd;
+    }
+
+    .container { max-width:1200px; margin:30px auto; padding:0 20px; }
+
+ 
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:25px;
+      justify-items:center;
+      margin-bottom:40px;
+    }
+
+    .card {
+      background:#222;
+      border-radius:20px;
+      overflow:hidden;
+      width:280px;
+      height:200px;
+      transition:transform .4s, box-shadow .4s;
+      transform-style:preserve-3d;
+      cursor:pointer;
+    }
+
+    .card img {
+      width:100%;
+      height:150px;
+      object-fit:cover;
+      border-radius:20px 20px 0 0;
+      transition:transform .4s;
+    }
+
+    .card-caption {
+      padding:10px;
+      text-align:center;
+      font-size:16px;
+      font-weight:600;
+    }
+
+    .card:hover {
+      transform:rotateY(8deg) rotateX(4deg) scale(1.05);
+      box-shadow:0 20px 40px rgba(0,0,0,0.7);
+    }
+    .card:hover img {
+      transform:scale(1.1);
+    }
+
+
+    .map {
+      width:100%;
+      height:500px;
+      border-radius:20px;
+      overflow:hidden;
+      margin-bottom:40px;
+    }
+
+    
+    .modal{
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background:rgba(0,0,0,0.85);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      visibility:hidden;
+      opacity:0;
+      transition:0.3s;
+      z-index:9999999;
+    }
+    .modal.active{ visibility:visible; opacity:1; }
+
+    .modal-content{
+      background:#2e3b55;
+      padding:30px;
+      border-radius:20px;
+      width:90%; max-width:500px;
+      text-align:center;
+      position:relative;
+      color:#fff;
+      animation:popUp .4s ease;
+    }
+    @keyframes popUp{
+      0%{ transform:scale(0.4); opacity:0; }
+      100%{ transform:scale(1); opacity:1; }
+    }
+
+    .close-modal{
+      position:absolute;
+      top:15px; right:20px;
+      font-size:26px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+   
+.vip-box {
+  width: 70%;
+  margin: 60px auto;
+  padding: 30px;
+
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 22px;
+  backdrop-filter: blur(12px);
+
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    5px 5px 15px rgba(0, 0, 0, 0.8),
+    -5px -5px 15px rgba(255, 255, 255, 0.05),
+    inset 0 0 18px rgba(255, 255, 255, 0.03);
+
+  transition: 0.35s ease;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+
+.vip-line {
+  font-size: 20px;
+  margin: 12px 0;
+  opacity: 0.35;
+  transition: 0.35s ease;
+  color: #fff;
+}
+
+.vip-box:hover .vip-line {
+  opacity: 0.25;
+}
+
+.vip-line:hover {
+  opacity: 1 !important;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px rgba(255,255,255,0.3);
+}
+:root{
+  --forest-1: #13321a;
+  --forest-2: #234d2b;
+  --accent: #b6ff9c;
+  --glass: rgba(255,255,255,0.1);
+  --white: #fff;
+}
+
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+
+  padding-top:120px; 
+}
+
+
+.nav-header{
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:99999;
+
+  display:flex;
+  justify-content:center;
+
+  padding:18px 0;
+
+  background:rgba(15,25,15,0.55);
+  backdrop-filter:blur(20px);
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.7),
+    0 0 35px rgba(0,0,0,0.4);
+}
+
+.nav-container{
+  width:min(1250px,94%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:12px 28px;
+
+  border-radius:40px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(22px);
+
+  border:none !important;
+  outline:none !important;
+
+  box-shadow:
+    inset 0 2px 8px rgba(255,255,255,0.06),
+    0 10px 35px rgba(0,0,0,0.55);
+
+  transition:0.35s;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  color:#fff;
+  text-shadow:
+    0 2px 6px rgba(0,0,0,0.7),
+    0 0 12px rgba(200,255,200,0.4);
+}
+
+.nav-container ul{
+  list-style:none;
+  display:flex;
+  gap:22px;
+}
+
+.nav-container ul li a{
+  text-decoration:none;
+  padding:12px 28px;
+  color:#eaffe1;
+  font-weight:600;
+  font-size:15px;
+
+  border-radius:40px;
+  position:relative;
+  display:inline-block;
+
+  background:rgba(255,255,255,0.08);
+
+  transition:0.35s ease;
+
+  box-shadow:
+     inset 0 0 8px rgba(255,255,255,0.08),
+     inset 0 -3px 6px rgba(0,0,0,0.28);
+
+  border:none !important;
+}
+
+
+.nav-container ul li a:hover{
+  background:rgba(255,255,255,0.18);
+  color:#b8ff9c;
+
+  transform:translateY(-7px) scale(1.12);
+
+  box-shadow:
+    0 14px 28px rgba(0,0,0,0.6),
+    0 0 22px rgba(150,255,120,0.55),
+    inset 0 0 12px rgba(255,255,255,0.12);
+}
+
+
+.nav-container ul li a.active{
+  background:#1c5d29;
+  color:#fff;
+
+  transform:translateY(-6px) scale(1.1);
+
+  box-shadow:
+    0 16px 32px rgba(0,0,0,0.65),
+    0 0 22px rgba(0,255,120,0.45),
+    inset 0 0 10px rgba(255,255,255,0.15);
+}
+
+
+.nav-container ul li a::after{
+  content:"";
+  position:absolute;
+  bottom:6px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0%;
+  height:3px;
+  background:#b8ff8c;
+  box-shadow:0 0 10px #b8ff8c;
+  transition:0.35s;
+}
+.nav-container ul li a:hover::after{
+  width:75%;
+}
+
+
+
+
+.vip-box-3d {
+  width: 70%;
+  margin: 60px auto;
+  padding: 30px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 22px;
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255,255,255,0.15);
+  perspective: 1200px; 
+  overflow: hidden;
+}
+
+
+.vip-line-3d {
+  font-size: 18px;
+  margin: 15px 0;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+  transition: transform 0.35s ease, background 0.35s ease;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+
+.vip-line-3d:hover {
+  transform: translateZ(25px) rotateX(1deg) rotateY(1deg);
+  background: rgba(255,255,255,0.15);
+}
+
+
+.vip-box-3d.scroll-effect .vip-line-3d {
+  transform: translateZ(var(--lineDepth, 0px));
+}
+
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:20px;
+}
+
+.card {
+  background:#222;
+  border-radius:20px;
+  overflow:hidden;
+  width:280px;
+  height:200px;
+  transition:transform .4s, box-shadow .4s;
+  transform-style:preserve-3d;
+  cursor:pointer;
+}
+
+.card img {
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:20px 20px 0 0;
+  transition:transform .4s, filter .4s;
+}
+
+.card-caption {
+  text-align:center;
+  font-size:16px;
+  font-weight:600;
+  margin-top:5px;
+}
+
+.card:hover {
+  transform:rotateY(10deg) rotateX(5deg) scale(1.08);
+  box-shadow:0 25px 50px rgba(0,0,0,0.7);
+}
+
+.card:hover img {
+  transform:scale(1.12) rotateZ(2deg);
+  filter:brightness(1.1);
+}
+
+  </style>
+</head>
+<body>
+
+<header class="nav-header">
+  <div class="nav-container">
+    
+    <div class="logo">National Parks</div>
+
+    <ul>
+    <li><a class="active" href="index.html">Home</a></li>
+<li><a href="park.html">Parks</a></li>
+
+
+      <li><a href="animals.html">Animals</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="sitemap.html">Site Map</a></li>
+      <li><a href="downloads.html">Downloads</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <h1>White Rhino</h1>
+  <p>South Africa</p>
+</header>
+<!-- ✅ VIP 3D DESCRIPTION BOX WITH SCROLL EFFECT -->
+<div class="vip-box-3d" id="vipBox">
+  <div class="vip-line-3d">1. South Africa is located at the southern tip of Africa, bordered by Namibia, Botswana, Zimbabwe, Mozambique, Eswatini, and surrounds Lesotho.</div>
+  <div class="vip-line-3d">2. It has three capital cities: Pretoria (administrative), Cape Town (legislative), and Bloemfontein (judicial).</div>
+  <div class="vip-line-3d">3. South Africa is known as the “Rainbow Nation” due to its diverse cultures, languages, and ethnic groups.</div>
+  <div class="vip-line-3d">4. It has 11 official languages, including English, Afrikaans, Zulu, Xhosa, and others.</div>
+  <div class="vip-line-3d">5. The country is famous for its wildlife and national parks, including Kruger National Park, which hosts the Big Five animals (lion, elephant, buffalo, leopard, and rhino).</div>
+  <div class="vip-line-3d">6. South Africa has a mixed economy, rich in minerals such as gold, diamonds, platinum, and coal.</div>
+  <div class="vip-line-3d">7. The country has stunning natural landmarks, including Table Mountain, Drakensberg Mountains, and the Garden Route..</div>
+  <div class="vip-line-3d">8. South Africa is a major wine producer, particularly known for vineyards in Stellenbosch and Franschhoek.</div>
+    <div class="vip-line-3d">9. The country played a key role in history, including Nelson Mandela’s anti-apartheid struggle and the transition to democracy in 1994.</div>
+
+      <div class="vip-line-3d">10. South Africa has a varied climate, ranging from Mediterranean in the southwest to subtropical in the northeast, supporting diverse flora and fauna.</div>
+
+</div>
+
+<!-- ✅ WHITE RHINO IMAGE GALLERY -->
+<div class="gallery">
+  <div class="card">
+    <img src="https://media.savetherhino.org/prod/uploads/2023/07/WhiteRhino-DeniseAckerman.png" alt="White Rhino 1">
+    <div class="card-caption">White Rhino Standing</div>
+  </div>
+  <div class="card">
+    <img src="https://media.istockphoto.com/id/1212417350/photo/a-young-white-rhino-was-running-down-a-hill-covered-in-dry-yellow-grass.jpg?s=612x612&w=0&k=20&c=aG_CUJMV4J1iuxV7kc8eMqINnz1xD0ZFA-ZB0yjbZlc=" alt="White Rhino 2">
+    <div class="card-caption">White Rhino Running</div>
+  </div>
+  <div class="card">
+    <img src="https://globalconservationforce.org/wp-content/uploads/2024/09/Blackrhinovswhiterhino-1024x576.jpg" alt="White Rhino 3">
+    <div class="card-caption">White Rhino in Black & White</div>
+  </div>
+</div>
+
+
+<!-- ✅ MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <h2 id="modal-title"></h2>
+    <p id="modal-desc"></p>
+  </div>
+</div>
+
+<script>
+
+  /* ✅ NAVBAR ACTIVE CLICK */
+  const navLinks = document.querySelectorAll('.nav-container ul li a');
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', function () {
+
+      navLinks.forEach(a => a.classList.remove('active'));
+      this.classList.add('active');
+
+    });
+  });
+
+
+
+
+  /* ✅ Navbar Scroll Animation */
+  const navbar = document.getElementById("navbar");
+  let lastScroll = 0;
+
+  window.addEventListener("scroll", () => {
+    let current = window.scrollY;
+
+    if(current > lastScroll){
+      navbar.classList.add("shrink");
+    } else {
+      navbar.classList.remove("shrink");
+    }
+
+    lastScroll = current;
+  });
+// Scroll-based depth effect
+const vipBox = document.getElementById('vipBox');
+const lines = vipBox.querySelectorAll('.vip-line-3d');
+
+window.addEventListener('scroll', () => {
+  const boxTop = vipBox.getBoundingClientRect().top;
+  const windowHeight = window.innerHeight;
+
+  lines.forEach((line, i) => {
+    // Calculate depth: closer to center of viewport → more pop
+    const depth = ((boxTop + i * 50) - windowHeight/2) / -50; 
+    line.style.setProperty('--lineDepth', `${Math.min(Math.max(depth, -10), 10)}px`);
+  });
+});
+</script>
+
+</body>
+</html>

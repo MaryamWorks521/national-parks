@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jiuzhaigou National Park</title>
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+   
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Poppins', sans-serif; background:#111; color:#fff; }
+
+ 
+    .nav-header{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:999999;
+      display:flex;
+      justify-content:center;
+      padding:18px 0;
+      background:rgba(20,20,35,0.55);
+      backdrop-filter:blur(25px);
+      box-shadow:0 20px 45px rgba(0,0,0,0.8), inset 0 0 15px rgba(255,255,255,0.04);
+      transition:0.35s ease;
+    }
+
+
+    .nav-header.shrink {
+      padding:8px 0;
+      background:rgba(20,20,35,0.75);
+      backdrop-filter:blur(30px);
+    }
+
+    .nav-container{
+      width:min(1250px,94%);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 30px;
+      border-radius:40px;
+      background:rgba(255,255,255,0.07);
+      backdrop-filter:blur(25px);
+      border:1px solid rgba(255,255,255,0.15);
+      box-shadow:inset 0 2px 10px rgba(255,255,255,0.1), inset 0 -3px 8px rgba(0,0,0,0.45), 0 18px 35px rgba(0,0,0,0.6);
+      transition:0.35s ease;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      letter-spacing:1px;
+      color:#fff;
+      text-shadow:0 3px 10px rgba(0,0,0,0.8),0 0 15px rgba(150,255,200,0.45);
+      transition:0.3s;
+    }
+
+
+    .nav-container ul{
+      list-style:none;
+      display:flex;
+      gap:25px;
+    }
+
+    .nav-container ul li a{
+      text-decoration:none;
+      padding:12px 28px;
+      font-size:15px;
+      font-weight:600;
+      color:#e4ffe7;
+      background:rgba(255,255,255,0.05);
+      border-radius:40px;
+      position:relative;
+      overflow:hidden;
+      transition:0.35s ease;
+      box-shadow:inset 0 0 10px rgba(255,255,255,0.1), inset 0 -4px 6px rgba(0,0,0,0.4);
+    }
+
+
+    .nav-container ul li a::after{
+      content:"";
+      position:absolute;
+      bottom:7px;
+      left:50%;
+      transform:translateX(-50%);
+      width:0%;
+      height:3px;
+      background:#9affb0;
+      transition:0.35s;
+      box-shadow:0 0 15px #9affb0;
+    }
+    .nav-container ul li a:hover::after{
+      width:85%;
+    }
+
+   
+    .nav-container ul li a:hover{
+      background:rgba(255,255,255,0.18);
+      color:#c0ffc5;
+      transform:translateY(-6px) scale(1.12);
+      box-shadow:0 18px 35px rgba(0,0,0,0.6),0 0 25px rgba(120,255,120,0.5),inset 0 0 15px rgba(255,255,255,0.15);
+    }
+
+
+    .nav-container ul li a.active{
+      background:#0f5132;
+      color:#fff;
+      transform:translateY(-6px) scale(1.12);
+      box-shadow:0 18px 35px rgba(0,0,0,0.6), 0 0 25px rgba(0,255,120,0.45), inset 0 0 18px rgba(255,255,255,0.18);
+    }
+    .nav-container ul li a.active::after{ width:70%; }
+
+ 
+    header.page-header {
+      margin-top:150px;
+      text-align: center;
+      padding: 40px 20px;
+      background: #2e3b55;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+    }
+    header.page-header h1 {
+      font-family:'Montserrat', sans-serif;
+      font-size:48px;
+      margin-bottom:10px;
+    }
+    header.page-header p {
+      font-size:22px;
+      color:#ddd;
+    }
+
+    .container { max-width:1200px; margin:30px auto; padding:0 20px; }
+
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:25px;
+      justify-items:center;
+      margin-bottom:40px;
+    }
+
+    .card {
+      background:#222;
+      border-radius:20px;
+      overflow:hidden;
+      width:280px;
+      height:200px;
+      transition:transform .4s, box-shadow .4s;
+      transform-style:preserve-3d;
+      cursor:pointer;
+    }
+
+    .card img {
+      width:100%;
+      height:150px;
+      object-fit:cover;
+      border-radius:20px 20px 0 0;
+      transition:transform .4s;
+    }
+
+    .card-caption {
+      padding:10px;
+      text-align:center;
+      font-size:16px;
+      font-weight:600;
+    }
+
+    .card:hover {
+      transform:rotateY(8deg) rotateX(4deg) scale(1.05);
+      box-shadow:0 20px 40px rgba(0,0,0,0.7);
+    }
+    .card:hover img {
+      transform:scale(1.1);
+    }
+
+   
+    .map {
+      width:100%;
+      height:500px;
+      border-radius:20px;
+      overflow:hidden;
+      margin-bottom:40px;
+    }
+
+    .modal{
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background:rgba(0,0,0,0.85);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      visibility:hidden;
+      opacity:0;
+      transition:0.3s;
+      z-index:9999999;
+    }
+    .modal.active{ visibility:visible; opacity:1; }
+
+    .modal-content{
+      background:#2e3b55;
+      padding:30px;
+      border-radius:20px;
+      width:90%; max-width:500px;
+      text-align:center;
+      position:relative;
+      color:#fff;
+      animation:popUp .4s ease;
+    }
+    @keyframes popUp{
+      0%{ transform:scale(0.4); opacity:0; }
+      100%{ transform:scale(1); opacity:1; }
+    }
+
+    .close-modal{
+      position:absolute;
+      top:15px; right:20px;
+      font-size:26px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+.vip-box {
+  width: 70%;
+  margin: 60px auto;
+  padding: 30px;
+
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 22px;
+  backdrop-filter: blur(12px);
+
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    5px 5px 15px rgba(0, 0, 0, 0.8),
+    -5px -5px 15px rgba(255, 255, 255, 0.05),
+    inset 0 0 18px rgba(255, 255, 255, 0.03);
+
+  transition: 0.35s ease;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+
+.vip-line {
+  font-size: 20px;
+  margin: 12px 0;
+  opacity: 0.35;
+  transition: 0.35s ease;
+  color: #fff;
+}
+
+
+.vip-box:hover .vip-line {
+  opacity: 0.25;
+}
+
+.vip-line:hover {
+  opacity: 1 !important;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px rgba(255,255,255,0.3);
+}
+:root{
+  --forest-1: #13321a;
+  --forest-2: #234d2b;
+  --accent: #b6ff9c;
+  --glass: rgba(255,255,255,0.1);
+  --white: #fff;
+}
+
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+
+  padding-top:120px; 
+}
+
+
+.nav-header{
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:99999;
+
+  display:flex;
+  justify-content:center;
+
+  padding:18px 0;
+
+  background:rgba(15,25,15,0.55);
+  backdrop-filter:blur(20px);
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.7),
+    0 0 35px rgba(0,0,0,0.4);
+}
+
+.nav-container{
+  width:min(1250px,94%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:12px 28px;
+
+  border-radius:40px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(22px);
+
+  border:none !important;
+  outline:none !important;
+
+  box-shadow:
+    inset 0 2px 8px rgba(255,255,255,0.06),
+    0 10px 35px rgba(0,0,0,0.55);
+
+  transition:0.35s;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  color:#fff;
+  text-shadow:
+    0 2px 6px rgba(0,0,0,0.7),
+    0 0 12px rgba(200,255,200,0.4);
+}
+
+.nav-container ul{
+  list-style:none;
+  display:flex;
+  gap:22px;
+}
+
+.nav-container ul li a{
+  text-decoration:none;
+  padding:12px 28px;
+  color:#eaffe1;
+  font-weight:600;
+  font-size:15px;
+
+  border-radius:40px;
+  position:relative;
+  display:inline-block;
+
+  background:rgba(255,255,255,0.08);
+
+  transition:0.35s ease;
+
+  box-shadow:
+     inset 0 0 8px rgba(255,255,255,0.08),
+     inset 0 -3px 6px rgba(0,0,0,0.28);
+
+  border:none !important;
+}
+
+
+.nav-container ul li a:hover{
+  background:rgba(255,255,255,0.18);
+  color:#b8ff9c;
+
+  transform:translateY(-7px) scale(1.12);
+
+  box-shadow:
+    0 14px 28px rgba(0,0,0,0.6),
+    0 0 22px rgba(150,255,120,0.55),
+    inset 0 0 12px rgba(255,255,255,0.12);
+}
+
+
+.nav-container ul li a.active{
+  background:#1c5d29;
+  color:#fff;
+
+  transform:translateY(-6px) scale(1.1);
+
+  box-shadow:
+    0 16px 32px rgba(0,0,0,0.65),
+    0 0 22px rgba(0,255,120,0.45),
+    inset 0 0 10px rgba(255,255,255,0.15);
+}
+
+
+.nav-container ul li a::after{
+  content:"";
+  position:absolute;
+  bottom:6px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0%;
+  height:3px;
+  background:#b8ff8c;
+  box-shadow:0 0 10px #b8ff8c;
+  transition:0.35s;
+}
+.nav-container ul li a:hover::after{
+  width:75%;
+}
+  </style>
+</head>
+<body>
+
+
+<header class="nav-header">
+  <div class="nav-container">
+    
+    <div class="logo">National Parks</div>
+
+    <ul>
+    <li><a class="active" href="index.html">Home</a></li>
+<li><a href="park.html">Parks</a></li>
+
+
+      <li><a href="animals.html">Animals</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="sitemap.html">Site Map</a></li>
+      <li><a href="downloads.html">Downloads</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+
+<header class="page-header">
+  <h1>Jiuzhaigou National Park</h1>
+  <p>Nepal</p>
+</header>
+
+<div class="vip-box">
+  <div class="vip-line">1. Jiuzhaigou National Park was designated as a UNESCO World Heritage Site in 1992, owing to its stunning natural beauty, geological significance, and biodiversity. It is often referred to as a "fairyland" because of its surreal landscape.</div>
+  <div class="vip-line">2. The park is famous for its colorful lakes, waterfalls, and snow-capped mountains. The lakes are known for their vibrant hues of blue, turquoise, and green, which are a result of the mineral content and the forested surroundings reflecting on the water.</div>
+  <div class="vip-line">3. Jiuzhaigou is home to a rich variety of plant and animal life, including endangered species like the giant panda, Sichuan golden monkey, and takin. The park contains a mix of temperate broadleaf and coniferous forests, creating a habitat for a wide range of species.</div>
+  <div class="vip-line">4. The name Jiuzhaigou means "Nine Village Valley" in Chinese. The park is home to nine Tibetan villages that have preserved their traditional way of life. Visitors can learn about Tibetan culture, architecture, and customs, adding a cultural dimension to the park's natural beauty.</div>
+  <div class="vip-line">5. Jiuzhaigou features some of the most picturesque waterfalls in China, including the Nuorilang Waterfall, which is one of the largest in the park. The waterfalls, especially during the fall season, are a popular attraction due to their multi-tiered structure and scenic surroundings.</div>
+  <div class="vip-line">6. The park is a preserved ecosystem with a variety of vegetation zones. At lower altitudes, you find temperate forests with species like rhododendron and maple, while higher elevations are home to alpine meadows and coniferous forests. The ecosystem is incredibly well-preserved, providing essential ecological services.</div>
+  <div class="vip-line">7. Jiuzhaigou is one of China's most famous tourist destinations. It’s accessible via a network of well-maintained trails and eco-friendly buses that minimize the impact on the environment. The park attracts both nature lovers and photographers due to its stunning landscapes.</div>
+  <div class="vip-line">8. The park holds deep cultural and spiritual importance to the Tibetan people. Many Tibetan locals view Jiuzhaigou as a sacred place linked to their traditional beliefs. The lakes, forests, and mountains are often seen as a spiritual retreat.</div>
+</div>
+
+<div class="container">
+
+
+  <div class="gallery">
+
+    <div class="card" data-title="Sichuan Takin" data-desc="A powerful goat-antelope adapted to steep, rocky terrain.It lives in herds and migrates seasonally between elevations.Its thick fur protects it from the region’s cold climate.Jiuzhaigou is an important habitat for this vulnerable Himalayan species.">
+      <img src="https://www.zoo-berlin.de/fileadmin/_processed_/0/9/csm_Sichuan-Takin__1__81db4642c3.jpg">
+      <div class="card-caption">Sichuan Takin</div>
+    </div>
+
+    <div class="card" data-title="Asiatic Black Bear (Moon Bear)" data-desc="Known for the white crescent-shaped patch on its chest.It is an omnivore that feeds on fruits, insects, and small animals.These bears prefer dense forests and are active mainly at night.They are threatened due to poaching and habitat fragmentation.">
+      <img src="https://dinoanimals.com/wp-content/uploads/2021/08/Asian-black-bear-1.jpg">
+      <div class="card-caption">Asiatic Black Bear (Moon Bear)</div>
+    </div>
+
+    <div class="card" data-title="Red Panda" data-desc="The Red Panda is a small, shy, tree-dwelling mammal that spends most of its time climbing through branches. It feeds on bamboo, berries, insects, and small fruits. Jiuzhaigou’s cool, thick forests are perfect for its survival, although it is rarely seen. The species is endangered and protected due to rapid habitat destruction in Asia.">
+      <img src="https://geographical.co.uk/wp-content/uploads/panda1200-1.jpg">
+      <div class="card-caption">Red Panda</div>
+    </div>
+
+    <div class="card" data-title="Chinese Serow" data-desc="The Chinese Serow is a goat-like mountain animal that lives along the cliffs and rocky slopes of Jiuzhaigou. It is extremely agile and climbs steep terrain to stay safe from predators. Serows are shy and usually travel alone or in small groups. They are considered vulnerable and depend on protected forest habitats.">
+      <img src="https://lh3.googleusercontent.com/proxy/9wbcRxHLb2o8O2KQY0O3KZYR6Z5kcnDVeUyuzqnUxB3JLPb6mp-kdsTp0AZmI0bR5FtGEHikMp5gwiQ6XvnwIel9ED_d10cGZgBfr9iGM_ZxneZi4b4FMpulxpZjzj0AVQxrn3auY96sSFiK3Zye43v6ihhNgpB-TMSSDeGrwwcLbL2G">
+      <div class="card-caption">Chinese Serow</div>
+    </div>
+
+    <div class="card" data-title="Blue Sheep (Bharal)" data-desc="The Blue Sheep, known for its bluish-grey coat, blends perfectly with the rocky mountain cliffs of Jiuzhaigou. It lives in small herds and climbs steep slopes to escape predators. This species is an important prey animal for snow leopards and helps maintain the mountain food chain. Its presence shows that the high-altitude ecosystem is still healthy.">
+      <img src="https://tibetnature.net/en/wp-content/uploads/2014/02/BLUE-SHEEP.jpg">
+      <div class="card-caption">Blue Sheep (Bharal)</div>
+    </div>
+
+    <div class="card" data-title="Tibetan Macaque" data-desc="The Tibetan Macaque is one of the largest monkey species in Asia and is sometimes seen near forest edges or river valleys. It lives in complex social groups and communicates through calls and gestures. These macaques feed on fruits, leaves, and small insects, making them important seed dispersers. They adapt well but can be sensitive to human activity.">
+      <img src="https://media.sciencephoto.com/c0/21/52/64/c0215264-800px-wm.jpg">
+      <div class="card-caption">Tibetan Macaque</div>
+    </div>
+
+    <div class="card" data-title="Golden Pheasant" data-desc="The Golden Pheasant is one of the most beautiful birds in China, known for its golden crest and bright red body. It moves through dense bushes and forest floors, feeding on seeds, berries, and small insects. The colorful appearance of this pheasant makes it a popular highlight for visitors. Jiuzhaigou’s quiet valleys are one of its natural habitats.">
+      <img src="https://base-prod.rspb-prod.magnolia-platform.com/.imaging/focalpoint/landscape16to9/_WIDTH_x_HEIGHT_/dam/jcr:ce7e45dc-a802-4440-bca6-c3549db15cd9/602988749-Species-Golden-Pheasant-MALE-Flapping-wings.jpg">
+      <div class="card-caption">Golden Pheasant</div>
+    </div>
+
+    <div class="card" data-title="Sunda Weasel (Chinese Mountain Weasel)" data-desc="Otters live in the clean lakes and streams of Jiuzhaigou, where they hunt fish and amphibians. They are playful animals and excellent swimmers, using their streamlined bodies and webbed feet to move through water. Otters need clean, pollution-free water to survive, so their presence proves the park’s ecosystems are healthy. They build dens along riverbanks and stay in small family groups.">
+      <img src="https://lifeontheplanetladakh.com/wp-content/uploads/2025/01/IMG_7866.jpeg">
+      <div class="card-caption">Sunda Weasel </div>
+    </div>
+
+  </div>
+
+<div class="map">
+  <iframe width="100%" height="100%"
+    src="https://maps.google.com/maps?q=33.2520,103.9180&hl=en&z=11&output=embed"
+    frameborder="0" style="border:0;" allowfullscreen>
+  </iframe>
+</div>
+
+
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <h2 id="modal-title"></h2>
+    <p id="modal-desc"></p>
+  </div>
+</div>
+
+<script>
+
+  const navLinks = document.querySelectorAll('.nav-container ul li a');
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', function () {
+
+      navLinks.forEach(a => a.classList.remove('active'));
+      this.classList.add('active');
+
+    });
+  });
+
+
+  const cards = document.querySelectorAll('.card');
+  const modal = document.getElementById('modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalDesc = document.getElementById('modal-desc');
+  const closeModal = document.querySelector('.close-modal');
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      modalTitle.textContent = card.dataset.title;
+      modalDesc.textContent = card.dataset.desc;
+      modal.classList.add('active');
+    });
+  });
+
+  closeModal.onclick = () => modal.classList.remove('active');
+  window.onclick = e => { if(e.target === modal) modal.classList.remove('active'); };
+
+
+  const navbar = document.getElementById("navbar");
+  let lastScroll = 0;
+
+  window.addEventListener("scroll", () => {
+    let current = window.scrollY;
+
+    if(current > lastScroll){
+      navbar.classList.add("shrink");
+    } else {
+      navbar.classList.remove("shrink");
+    }
+
+    lastScroll = current;
+  });
+
+</script>
+
+</body>
+</html>

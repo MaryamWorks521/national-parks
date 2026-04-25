@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>National Park Animals</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --accent:#b6ff9c;
+  --white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;color:#fff;
+  background:url("https://images.pexels.com/photos/553575/pexels-photo-553575.jpeg") no-repeat center/cover fixed;
+  padding-top:120px;
+}
+
+
+.nav-header{
+  width:100%;position:fixed;top:0;left:0;z-index:999;
+  display:flex;justify-content:center;padding:18px 0;
+  background:rgba(15,25,15,0.55);backdrop-filter:blur(20px);
+}
+.nav-container{
+  width:min(1250px,94%);display:flex;align-items:center;justify-content:space-between;
+  padding:12px 28px;background:rgba(255,255,255,0.05);border-radius:40px;backdrop-filter:blur(20px);
+}
+.logo{font-size:28px;font-weight:700;}
+.nav-container ul{display:flex;gap:22px;list-style:none;}
+.nav-container ul li a{
+  text-decoration:none;padding:12px 28px;color:#eaffe1;
+  background:rgba(255,255,255,0.08);border-radius:40px;font-weight:600;transition:0.3s;
+}
+.nav-container ul li a:hover{background:rgba(255,255,255,0.18);transform:scale(1.12);}
+
+.section{max-width:1200px;margin:30px auto;padding:20px;background:rgba(0,0,0,0.55);border-radius:22px;}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.animal-card{background:rgba(255,255,255,0.12);padding:12px;border-radius:20px;border:1px solid rgba(255,255,255,0.3);backdrop-filter:blur(6px);transition:0.4s;}
+.animal-card:hover{transform:scale(1.05);}
+.learn-btn{background:#1c5d29;padding:10px 20px;border-radius:16px;display:inline-block;text-decoration:none;color:white;font-weight:600;margin-top:10px;cursor:pointer;transition:0.3s;}
+.learn-btn:hover{background:#4e342e;transform:scale(1.08);}
+
+
+.modal{position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.65);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:center;opacity:0;pointer-events:none;transition:0.4s ease;z-index:99999;}
+.modal.active{opacity:1;pointer-events:auto;}
+.modal-box{width:85%;max-width:500px;background:rgba(255,255,255,0.1);backdrop-filter:blur(12px);padding:25px;border-radius:22px;transform:translateY(200px) scale(0.7);transition:0.45s;border:1px solid rgba(255,255,255,0.3);box-shadow:0 10px 50px rgba(0,0,0,0.7);}
+.modal.active .modal-box{transform:translateY(0px) scale(1);}
+.close-btn{position:absolute;top:10px;right:20px;font-size:26px;cursor:pointer;color:white;font-weight:700;}
+.modal-img{width:100%;height:200px;border-radius:14px;object-fit:cover;margin-bottom:14px;}
+.readMoreBtn{margin-top:12px;padding:10px 20px;background:#28a745;color:white;border-radius:14px;cursor:pointer;display:inline-block;font-weight:600;transition:0.3s;}
+#extraText{margin-top:12px;line-height:1.6;display:none;}
+:root{
+  --forest-1: #13321a;
+  --forest-2: #234d2b;
+  --accent: #b6ff9c;
+  --glass: rgba(255,255,255,0.1);
+  --white: #fff;
+}
+
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+  background:url("https://images.pexels.com/photos/553575/pexels-photo-553575.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500") no-repeat center/cover fixed;
+
+  padding-top:120px; 
+}
+
+
+.nav-header{
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:99999;
+
+  display:flex;
+  justify-content:center;
+
+  padding:18px 0;
+
+  background:rgba(15,25,15,0.55);
+  backdrop-filter:blur(20px);
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.7),
+    0 0 35px rgba(0,0,0,0.4);
+}
+
+.nav-container{
+  width:min(1250px,94%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:12px 28px;
+
+  border-radius:40px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(22px);
+
+  border:none !important;
+  outline:none !important;
+
+  box-shadow:
+    inset 0 2px 8px rgba(255,255,255,0.06),
+    0 10px 35px rgba(0,0,0,0.55);
+
+  transition:0.35s;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  color:#fff;
+  text-shadow:
+    0 2px 6px rgba(0,0,0,0.7),
+    0 0 12px rgba(200,255,200,0.4);
+}
+
+.nav-container ul{
+  list-style:none;
+  display:flex;
+  gap:22px;
+}
+
+.nav-container ul li a{
+  text-decoration:none;
+  padding:12px 28px;
+  color:#eaffe1;
+  font-weight:600;
+  font-size:15px;
+
+  border-radius:40px;
+  position:relative;
+  display:inline-block;
+
+  background:rgba(255,255,255,0.08);
+
+  transition:0.35s ease;
+
+  box-shadow:
+     inset 0 0 8px rgba(255,255,255,0.08),
+     inset 0 -3px 6px rgba(0,0,0,0.28);
+
+  border:none !important;
+}
+
+
+.nav-container ul li a:hover{
+  background:rgba(255,255,255,0.18);
+  color:#b8ff9c;
+
+  transform:translateY(-7px) scale(1.12);
+
+  box-shadow:
+    0 14px 28px rgba(0,0,0,0.6),
+    0 0 22px rgba(150,255,120,0.55),
+    inset 0 0 12px rgba(255,255,255,0.12);
+}
+
+
+.nav-container ul li a.active{
+  background:#1c5d29;
+  color:#fff;
+
+  transform:translateY(-6px) scale(1.1);
+
+  box-shadow:
+    0 16px 32px rgba(0,0,0,0.65),
+    0 0 22px rgba(0,255,120,0.45),
+    inset 0 0 10px rgba(255,255,255,0.15);
+}
+
+
+.nav-container ul li a::after{
+  content:"";
+  position:absolute;
+  bottom:6px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0%;
+  height:3px;
+  background:#b8ff8c;
+  box-shadow:0 0 10px #b8ff8c;
+  transition:0.35s;
+}
+.nav-container ul li a:hover::after{
+  width:75%;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="nav-header">
+  <div class="nav-container">
+    <div class="logo">Animals</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="park.html">Parks</a></li>
+      <li><a class="active" href="animals.html">Animals</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="sitemap.html">Site Map</a></li>
+      <li><a href="downloads.html">Downloads</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="section">
+  <div class="cards">
+
+
+<div class="animal-card">
+  <img src="https://www.junglesafarisuganda.com/wp-content/uploads/2022/03/trekking-lions-kenya-safari.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Lion</h2>
+  <p>Country: Kenya</p>
+  <div class="learn-btn" onclick="openModal('Lion','https://www.junglesafarisuganda.com/wp-content/uploads/2022/03/trekking-lions-kenya-safari.jpg')">Learn More</div>
+</div>
+
+<div class="animal-card">
+  <img src="https://images.indianexpress.com/2018/07/tigers759.png?w=650?w=414" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Tiger</h2>
+  <p>Country: India</p>
+  <div class="learn-btn" onclick="openModal('Tiger','https://images.indianexpress.com/2018/07/tigers759.png?w=650?w=414')">Learn More</div>
+</div>
+
+<div class="animal-card">
+  <img src="https://monkeysandmountains.com/wp-content/uploads/2015/01/Sri-lanka-main_opt.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Elephant</h2>
+  <p>Country: Sri Lanka</p>
+  <div class="learn-btn" onclick="openModal('Elephant','https://monkeysandmountains.com/wp-content/uploads/2015/01/Sri-lanka-main_opt.jpg')">Learn More</div>
+</div>
+
+<div class="animal-card">
+  <img src="https://www.nationalobserver.com/sites/default/files/styles/scale_width_lg_1x/public/img/2020/07/14/rjb11471827.jpg?itok=LlqAVCSR" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Wolf</h2>
+  <p>Country: Canada</p>
+  <div class="learn-btn" onclick="openModal('Wolf','https://www.nationalobserver.com/sites/default/files/styles/scale_width_lg_1x/public/img/2020/07/14/rjb11471827.jpg?itok=LlqAVCSR')">Learn More</div>
+</div>
+
+<div class="animal-card">
+  <img src="https://imgs.mongabay.com/wp-content/uploads/sites/20/2020/09/28110612/Cheetah-moves-2.-Cheetah-at-Zimanga-private-game-reserve-Zuluand.-Pic-by-Charl-Senekal-1180x800.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Cheetah</h2>
+  <p>Country: South Africa0</p>
+  <div class="learn-btn" onclick="openModal('Cheetah','https://imgs.mongabay.com/wp-content/uploads/sites/20/2020/09/28110612/Cheetah-moves-2.-Cheetah-at-Zimanga-private-game-reserve-Zuluand.-Pic-by-Charl-Senekal-1180x800.jpg')">Learn More</div>
+</div>
+
+<div class="animal-card">
+  <img src="https://www.focuseastafricatours.com/wp-content/uploads/4.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Giraffe</h2>
+  <p>Country: Tanzania</p>
+  <div class="learn-btn" onclick="openModal('Giraffe','https://www.focuseastafricatours.com/wp-content/uploads/4.jpg')">Learn More</div>
+</div>
+
+<div class="animal-card">
+  <img src="https://pamojasafarisuganda.com/wp-content/uploads/2022/06/Rwanda-safaris-1-1-1200x675.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Gorilla</h2>
+  <p>Country: Rwanda</p>
+  <div class="learn-btn" onclick="openModal('Gorilla','https://pamojasafarisuganda.com/wp-content/uploads/2022/06/Rwanda-safaris-1-1-1200x675.jpg')">Learn More</div>
+</div>
+
+<div class="animal-card">
+  <img src="https://img2.chinadaily.com.cn/images/202412/09/67563e69a310f1268d864a2c.jpeg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Panda</h2>
+  <p>Country: China</p>
+  <div class="learn-btn" onclick="openModal('Panda','https://img2.chinadaily.com.cn/images/202412/09/67563e69a310f1268d864a2c.jpeg')">Learn More</div>
+</div>
+
+<div class="animal-card">
+  <img src="https://i.natgeofe.com/k/90c244bb-4fda-4d3a-9d64-816563d289a4/kangaroo-hopping.jpg?wp=1&w=1084.125&h=609" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Kangaroo</h2>
+  <p>Country: Australia</p>
+  <div class="learn-btn" onclick="openModal('Kangaroo','https://i.natgeofe.com/k/90c244bb-4fda-4d3a-9d64-816563d289a4/kangaroo-hopping.jpg?wp=1&w=1084.125&h=609')">Learn More</div>
+</div>
+
+<div class="animal-card">
+  <img src="https://media.tacdn.com/media/attractions-content--1x-1/0b/17/43/90.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Polar Bear</h2>
+  <p>Country: Canada</p>
+  <div class="learn-btn" onclick="openModal('Polar Bear','https://media.tacdn.com/media/attractions-content--1x-1/0b/17/43/90.jpg')">Learn More</div>
+</div>
+
+<div class="animal-card">
+  <img src="https://blog.nature.org/wp-content/uploads/2020/02/30015896912_5c6868be1c_k-1260x708.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Deer</h2>
+  <p>Country: United States (USA)</p>
+  <div class="learn-btn" onclick="openModal('Deer','https://blog.nature.org/wp-content/uploads/2020/02/30015896912_5c6868be1c_k-1260x708.jpg')">Learn More</div>
+</div>
+
+<div class="animal-card">
+  <img src="https://safariclub.org/wp-content/uploads/2021/11/Zebra_6-1024x676.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Zebra</h2>
+  <p>Country: Botswana</p>
+  <div class="learn-btn" onclick="openModal('Zebra','https://safariclub.org/wp-content/uploads/2021/11/Zebra_6-1024x676.jpg')">Learn More</div>
+</div>
+
+<div class="animal-card">
+  <img src="https://www.discoverafrica.com/wp-content/uploads/2018/03/Big_five_at_Hluhluwe_Game.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Rhino</h2>
+  <p>Country: South Africa</p>
+  <div class="learn-btn" onclick="openModal('Rhino','https://www.discoverafrica.com/wp-content/uploads/2018/03/Big_five_at_Hluhluwe_Game.jpg')">Learn More</div>
+</div>
+
+<div class="animal-card">
+  <img src="https://t3.ftcdn.net/jpg/05/09/93/68/360_F_509936859_0qAdnRP3jI0awRaQX1txwyE31gYjer7k.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Fox</h2>
+  <p>Country: USA</p>
+  <div class="learn-btn" onclick="openModal('Fox','https://t3.ftcdn.net/jpg/05/09/93/68/360_F_509936859_0qAdnRP3jI0awRaQX1txwyE31gYjer7k.jpg')">Learn More</div>
+</div>
+
+<div class="animal-card">
+  <img src="https://indianetzone.wordpress.com/wp-content/uploads/2024/05/0.14192500_1627565695_12.jpg" style="width:100%;height:150px;border-radius:16px;">
+  <h2>Leopard</h2>
+  <p>Country: India</p>
+  <div class="learn-btn" onclick="openModal('Leopard','https://indianetzone.wordpress.com/wp-content/uploads/2024/05/0.14192500_1627565695_12.jpg')">Learn More</div>
+</div>
+<div class="animal-card">
+  <img src="https://imgs.mongabay.com/wp-content/uploads/sites/20/2024/10/30130800/WWF-Nepal-Sanjog-Rai-1200x800.png" 
+       style="width:100%;height:150px;border-radius:16px;">
+  <h2>Snow Leopard</h2>
+  <p>Country: Nepal</p>
+  <div class="learn-btn" onclick="openModal('Snow Leopard','https://imgs.mongabay.com/wp-content/uploads/sites/20/2024/10/30130800/WWF-Nepal-Sanjog-Rai-1200x800.png')">Learn More</div>
+</div>
+
+</div>
+</div>
+
+<div id="modal" class="modal">
+  <div class="modal-box">
+    <div class="close-btn" onclick="closeModal()">×</div>
+    <img id="m-img" class="modal-img">
+    <h2 id="m-title"></h2>
+    <div class="readMoreBtn" onclick="expandBox()">Read More</div>
+    <p id="extraText"></p>
+  </div>
+</div>
+
+<script>
+const animalDesc = {
+"Lion":"Lions dominate Kenya’s vast savannas with power and unity. Their prides hunt together to take down large prey. A lion’s roar echoes across open plains, marking strength and territory. They remain global symbols of courage and royalty.",
+"Tiger":"Tigers move silently through India’s dense forests with unmatched stealth. Their striking stripes help them disappear into shadows. As solitary hunters, they rely on precision and power. Tigers symbolize bravery, mystery, and natural majesty.",
+"Elephant":"Elephants roam Sri Lanka’s lush landscapes in close family groups. Their strong social bonds make them gentle yet protective. They use their trunks for feeding, touching, and communicating. Elephants represent wisdom, memory, and deep emotion.",
+"Wolf":"Wolves thrive in Canada’s forests and snowy wilderness. They live in packs with strong teamwork and loyalty. Their howls signal unity and guide group movement. Wolves symbolize wild spirit, intelligence, and balance in nature.",
+"Cheetah":"Cheetahs sprint across South Africa’s open plains with breathtaking speed. Their lightweight bodies are designed for rapid acceleration. They rely on vision and agility while hunting. Cheetahs symbolize grace, precision, and fragile beauty.",
+"Giraffe":"Giraffes tower above Tanzania’s grasslands with long necks and calm movement. They feed high in treetops, reaching leaves others can’t. Their unique patterns add to their elegance. Giraffes symbolize beauty, balance, and evolutionary wonder.",
+"Gorilla":"Gorillas live peacefully in Rwanda’s mist-covered mountains. They form strong family groups led by protective silverbacks. Their expressive faces show intelligence and emotion. Gorillas symbolize strength, harmony, and our link to nature.",
+"Panda":"Pandas roam China’s cool mountain forests in search of bamboo. Their gentle behavior and calm nature make them beloved worldwide. They spend long hours eating and resting peacefully. Pandas symbolize conservation, purity, and peace.",
+"Kangaroo":"Kangaroos hop across Australia’s open plains using powerful legs. Their strong tails help them balance during movement. They live in groups called mobs and stay alert to danger. Kangaroos symbolize resilience and the spirit of the outback..",
+"Polar Bear":"Polar bears roam Canada’s icy Arctic with thick fur and powerful strength. They swim long distances in search of prey. Their white coats blend perfectly with snow and ice. Polar bears symbolize endurance and fragile polar ecosystems..",
+"Deer":"Deer roam gracefully through the forests and meadows of the United States. Their alert ears and gentle movements help them sense danger instantly. With elegant antlers and peaceful nature, they are symbols of calm beauty. Deer play an important role in forest ecosystems, keeping plant growth balanced.",
+"Zebra":"Zebras graze the open plains of Botswana in large, protective herds. Their black-and-white stripes confuse predators during movement. They stay alert while feeding to avoid danger. Zebras symbolize freedom, unity, and natural beauty.",
+"Rhino":"Rhinos roam South Africa’s grasslands with heavy bodies and iconic horns. They are calm animals but fiercely protective. Their thick skin shields them from harsh environments. Rhinos symbolize power and the urgent need for conservation.",
+"Fox":"Foxes thrive in the USA’s forests and open fields with quick intelligence. Their reddish fur and bushy tails make them unmistakable. They adapt easily to both wild and urban areas. Foxes symbolize cleverness, survival, and sharp instincts.",
+"Leopard":"Leopards move silently through India’s forests with perfect camouflage. They climb trees effortlessly to hide prey. Their strength and stealth make them elite hunters. Leopards symbolize power, adaptability, and silent dominance.",
+"Snow Leopard":"Snow leopards silently roam Nepal’s icy mountains with unmatched grace. Their thick fur and long tail help them survive extreme cold and steep cliffs. Known as “ghosts of the mountains,” they move so quietly that they are rarely seen. Snow leopards symbolize mystery, resilience, and the untouched beauty of high-altitude wilderness."
+
+};
+
+function openModal(name,img){
+  document.getElementById("m-title").innerHTML = name;
+  document.getElementById("m-img").src = img;
+  const extraText = document.getElementById("extraText");
+  extraText.innerHTML = animalDesc[name];
+  extraText.style.display = "none";
+  document.getElementById("modal").classList.add("active");
+}
+
+function closeModal(){
+  document.getElementById("modal").classList.remove("active");
+}
+
+function expandBox(){
+  document.getElementById("extraText").style.display = "block";
+}
+</script>
+
+</body>
+</html>

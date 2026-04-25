@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Downloads</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+  background:url("https://images.pexels.com/photos/553575/pexels-photo-553575.jpeg") no-repeat center/cover fixed;
+  padding-top:120px;
+}
+
+
+.nav-header{
+  width:100%; position:fixed; top:0; left:0; z-index:99999;
+  padding:18px 0;
+  background:rgba(15,25,15,0.55);
+  backdrop-filter:blur(20px);
+  display:flex; justify-content:center;
+}
+
+.nav-container{
+  width:min(1250px,94%);
+  display:flex; justify-content:space-between; align-items:center;
+  padding:12px 28px;
+  border-radius:40px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(22px);
+  box-shadow:
+    inset 0 2px 8px rgba(255,255,255,0.05),
+    0 10px 35px rgba(0,0,0,0.55);
+}
+
+.logo{
+  font-size:28px;font-weight:700;color:#fff;
+}
+
+.nav-container ul{list-style:none;display:flex;gap:22px;}
+
+.nav-container ul li a{
+  text-decoration:none;padding:12px 28px;
+  color:#eaffe1;font-weight:600;font-size:15px;
+  border-radius:40px;background:rgba(255,255,255,0.08);
+  transition:0.35s;
+}
+
+.nav-container ul li a:hover{
+  background:rgba(255,255,255,0.18);
+  transform:translateY(-7px) scale(1.12);
+}
+
+.nav-container ul li a.active{
+  background:#1c5d29;color:#fff;
+  transform:translateY(-6px) scale(1.1);
+}
+
+
+.main-title{
+  text-align:center;
+  font-size:42px;
+  font-weight:700;
+  margin-bottom:40px;
+  color:white;
+  text-shadow:0 0 8px rgba(0,0,0,0.9);
+}
+
+
+.downloads-container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+
+.card{
+  background:rgba(0,0,0,0.55);
+  border:1px solid rgba(255,255,255,0.18);
+  border-radius:22px;
+  padding:20px 25px;
+  backdrop-filter:blur(10px);
+
+  box-shadow:
+    0 12px 28px rgba(0,0,0,0.6),
+    inset 0 0 18px rgba(255,255,255,0.08);
+
+  transition:0.4s;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:
+    0 20px 35px rgba(0,0,0,0.7),
+    0 0 30px rgba(180,255,180,0.4);
+}
+
+
+.icon{
+  font-size:45px;
+  margin-bottom:12px;
+}
+
+
+.card h3{
+  font-size:22px;
+  margin-bottom:10px;
+  font-weight:600;
+  color:white;
+  text-shadow:0 0 10px rgba(0,0,0,0.9);
+}
+
+.card p{
+  font-size:15px;
+  opacity:0.95;
+  color:#e7ffe4;
+  line-height:1.5;
+  text-shadow:0 0 6px rgba(0,0,0,0.7);
+}
+
+
+.download-btn{
+  display:inline-block;
+  margin-top:14px;
+  padding:10px 20px;
+  background:#1c5d29;
+  border-radius:16px;
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+
+  box-shadow:
+    0 6px 16px rgba(0,0,0,0.5),
+    inset 0 0 8px rgba(255,255,255,0.15);
+
+  transition:0.35s;
+}
+
+.download-btn:hover{
+  background:#2f7a43;
+  transform:scale(1.12);
+}
+:root{
+  --forest-1: #13321a;
+  --forest-2: #234d2b;
+  --accent: #b6ff9c;
+  --glass: rgba(255,255,255,0.1);
+  --white: #fff;
+}
+
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  color:#fff;
+  background:url("https://images.pexels.com/photos/553575/pexels-photo-553575.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500") no-repeat center/cover fixed;
+
+  padding-top:120px; 
+}
+
+
+.nav-header{
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:99999;
+
+  display:flex;
+  justify-content:center;
+
+  padding:18px 0;
+
+  background:rgba(15,25,15,0.55);
+  backdrop-filter:blur(20px);
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.7),
+    0 0 35px rgba(0,0,0,0.4);
+}
+
+.nav-container{
+  width:min(1250px,94%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:12px 28px;
+
+  border-radius:40px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(22px);
+
+  border:none !important;
+  outline:none !important;
+
+  box-shadow:
+    inset 0 2px 8px rgba(255,255,255,0.06),
+    0 10px 35px rgba(0,0,0,0.55);
+
+  transition:0.35s;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  color:#fff;
+  text-shadow:
+    0 2px 6px rgba(0,0,0,0.7),
+    0 0 12px rgba(200,255,200,0.4);
+}
+
+.nav-container ul{
+  list-style:none;
+  display:flex;
+  gap:22px;
+}
+
+.nav-container ul li a{
+  text-decoration:none;
+  padding:12px 28px;
+  color:#eaffe1;
+  font-weight:600;
+  font-size:15px;
+
+  border-radius:40px;
+  position:relative;
+  display:inline-block;
+
+  background:rgba(255,255,255,0.08);
+
+  transition:0.35s ease;
+
+  box-shadow:
+     inset 0 0 8px rgba(255,255,255,0.08),
+     inset 0 -3px 6px rgba(0,0,0,0.28);
+
+  border:none !important;
+}
+
+
+.nav-container ul li a:hover{
+  background:rgba(255,255,255,0.18);
+  color:#b8ff9c;
+
+  transform:translateY(-7px) scale(1.12);
+
+  box-shadow:
+    0 14px 28px rgba(0,0,0,0.6),
+    0 0 22px rgba(150,255,120,0.55),
+    inset 0 0 12px rgba(255,255,255,0.12);
+}
+
+
+.nav-container ul li a.active{
+  background:#1c5d29;
+  color:#fff;
+
+  transform:translateY(-6px) scale(1.1);
+
+  box-shadow:
+    0 16px 32px rgba(0,0,0,0.65),
+    0 0 22px rgba(0,255,120,0.45),
+    inset 0 0 10px rgba(255,255,255,0.15);
+}
+
+
+.nav-container ul li a::after{
+  content:"";
+  position:absolute;
+  bottom:6px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0%;
+  height:3px;
+  background:#b8ff8c;
+  box-shadow:0 0 10px #b8ff8c;
+  transition:0.35s;
+}
+.nav-container ul li a:hover::after{
+  width:75%;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="nav-header">
+  <div class="nav-container">
+    <div class="logo">National Parks</div>
+
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="park.html">Parks</a></li>
+      <li><a href="animals.html">Animals</a></li>
+      <li><a href="aboutus.html">About Us</a></li>
+      <li><a href="sitemap.html">Site Map</a></li>
+      <li><a class="active" href="downloads.html">Downloads</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+
+<h1 class="main-title">⬇ Downloads</h1>
+
+
+<div class="downloads-container">
+
+  <div class="card">
+    <div class="icon">📄</div>
+    <h3>Yellowstone National Park</h3>
+    <p>Yellowstone National Park geysers, wildlife, canyons, hot springs, and natural wonders.</p>
+    <a class="download-btn" href="Yellowstone.docx" download>Download </a>
+  </div>
+
+  <div class="card">
+    <div class="icon">📄</div>
+    <h3>Serengeti National Park</h3>
+    <p>Serengeti National Park endless plains, great migration, predators, and iconic wildlife.</p>
+    <a class="download-btn" href="Serengeti.docx" download>Download</a>
+  </div>
+
+  <div class="card">
+    <div class="icon">📄</div>
+    <h3>Banff National Park</h3>
+    <p>Banff National Park turquoise lakes, towering mountains, glaciers, forests, and wildlife.
+</p>
+    <a class="download-btn" href="Banff.docx" download>Download</a>
+  </div>
+
+  <div class="card">
+    <div class="icon">📄</div>
+    <h3>Kruger National Park</h3>
+    <p>Kruger National Park: Africa’s Big Five, vast savannas, biodiversity, and iconic wildlife.</p>
+    <a class="download-btn" href="Kruger.docx" download>Download Videos</a>
+  </div>
+
+  <div class="card">
+    <div class="icon">📄</div>
+    <h3>Kakadu National Park</h3>
+    <p>Kakadu National Park: wetlands, Aboriginal rock art, diverse wildlife, and tropical landscapes.</p>
+    <a class="download-btn" href="Kakadu.docx" download>Download </a>
+  </div>
+
+  <div class="card">
+    <div class="icon">📄</div>
+    <h3>Jiuzhaigou National Park</h3>
+    <p>Jiuzhaigou National Park colorful lakes, waterfalls, forests, snow-capped mountains, and rich biodiversity.</p>
+    <a class="download-btn" href="Jiuzhaigou.docx" download>Download</a>
+  </div>
+
+  <div class="card">
+    <div class="icon">📄</div>
+    <h3>Yosemite National Park</h3>
+    <p>Yosemite National Park granite cliffs, waterfalls, giant sequoias, meadows, and diverse wildlife.</p>
+    <a class="download-btn" href="Yosemite.docx" download>Download</a>
+  </div>
+
+<div class="card">
+    <div class="icon">📄</div>
+    <h3>Galápagos National Park</h3>
+    <p>Galápagos National Park unique species, volcanic landscapes, marine life, and pristine ecosystems.</p>
+    <a class="download-btn" href="Galápagos.docx" download>Download</a>
+  </div>
+
+<div class="card">
+    <div class="icon">📄</div>
+    <h3>Chitwan National Park</h3>
+    <p>Chitwan National Park dense forests, rivers, endangered wildlife, rhinos, tigers, and biodiversity.</p>
+    <a class="download-btn" href="chitwan.docx" download>Download</a>
+  </div>
+
+<div class="card">
+    <div class="icon">📄</div>
+    <h3>Swiss National Park</h3>
+    <p>Swiss National Park Alpine landscapes, wildlife, hiking trails, forests, and protected nature.</p>
+    <a class="download-btn" href="Swiss.docx" download>Download</a>
+  </div>
+
+ <div class="card">
+    <div class="icon">📄</div>
+    <h3>Torres del Paine National Park
+</h3>
+    <p>Torres del Paine National Park: mountains, glaciers, lakes, wildlife, and Patagonian landscapes.</p>
+    <a class="download-btn" href="Torres.docx" download>Download</a>
+  </div>
+
+<div class="card">
+    <div class="icon">📄</div>
+    <h3>Torres del Paine National Park
+</h3>
+    <p>Torres del Paine National Park: mountains, glaciers, lakes, wildlife, and Patagonian landscapes.</p>
+    <a class="download-btn" href="Torres.docx" download>Download</a>
+  </div>
+</div>
+
+</body>
+</html>
